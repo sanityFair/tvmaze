@@ -83,8 +83,14 @@ module.exports = {
     rule(
       'logic-is-private',
       "A component's logic/ is imported only by that component's own View, Presenter and Tasks.",
-      { path: `${WEB}/(.+)/[^/]+$` },
+      { path: `${WEB}/(.+)/[^/]+$`, pathNot: '/logic/middleware/' },
       { path: `${WEB}/.+/logic/`, pathNot: `${WEB}/$1/` },
+    ),
+    rule(
+      'middleware-uses-own-logic',
+      "Route middleware imports only its own component's logic/ (section 11).",
+      { path: `${WEB}/(.+)/logic/middleware/` },
+      { path: `${WEB}/.+/logic/`, pathNot: `${WEB}/$1/logic/` },
     ),
     rule(
       'app-subtrees-are-independent',
