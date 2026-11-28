@@ -1,4 +1,4 @@
-import { cn } from '~/lib/utils';
+import { cn } from '~/ui-kit/utils';
 
 import tvStaticTexture from './tv-static-texture.webp';
 

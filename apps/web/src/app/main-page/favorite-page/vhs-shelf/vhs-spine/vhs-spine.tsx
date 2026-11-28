@@ -1,6 +1,6 @@
 import type { Show } from '@tvmaze/contracts';
 
-import { cn } from '~/lib/utils';
+import { cn } from '~/ui-kit/utils';
 
 import { useVhsSpine } from './logic/use-vhs-spine';
 

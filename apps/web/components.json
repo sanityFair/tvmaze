@@ -15,9 +15,9 @@
   "aliases": {
     "components": "~/components",
     "ui": "~/ui-kit",
-    "utils": "~/lib/utils",
-    "lib": "~/lib",
-    "hooks": "~/hooks"
+    "utils": "~/ui-kit/utils",
+    "lib": "~/ui-kit",
+    "hooks": "~/ui-kit/hooks"
   },
   "menuColor": "default",
   "menuAccent": "bold",
