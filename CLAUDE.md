@@ -40,7 +40,7 @@ Git-хуки (Husky): `pre-commit` запускает lint-staged (oxlint --fix 
 - **Oxlint/Oxfmt** вместо ESLint/Prettier, настроены один раз в корне (`.oxlintrc.json`, `.oxfmtrc.json`). Форматирование: одинарные кавычки, точки с запятой, завершающие запятые, ширина строки 100, отступ 2 пробела.
 - Oxfmt сортирует импорты по группам, разделённым пустой строкой: builtin/external → internal (`~/...`) → относительные → side-effect импорты → стили. Порядок оставляем форматтеру.
 - Линтер требует `max-lines: 120` на файл (без пустых строк и комментариев), кроме `apps/web/src/ui-kit/`, а также `react/rules-of-hooks`, `react/exhaustive-deps` и `jsx-a11y`.
-- **dependency-cruiser** (`.dependency-cruiser.cjs`) проверяет граф импортов: нет циклов, неразрешённых и неиспользуемых модулей; web и api не импортируют друг друга, `@tvmaze/contracts` — только `import type`; правила `architecture.md` для web (View не ходит в api/stores/tasks, Tasks без React, stores без логики, поддеревья `app/` и `main-page/` не импортируют друг друга). TS 7.0 не даёт dependency-cruiser нужного API, поэтому код разбирается парсером SWC (`@swc/core`). При новой архитектурной договорённости добавляйте правило туда же.
+- **dependency-cruiser** (`.dependency-cruiser.cjs`) проверяет граф импортов: нет циклов, неразрешённых и неиспользуемых модулей; web и api не импортируют друг друга, `@tvmaze/contracts` — только `import type`; правила `architecture.md` для web (View не ходит в libs (кроме путей из `libs/navigation`), stores и tasks, Tasks без React, stores без логики, поддеревья `app/` и `main-page/` не импортируют друг друга; модули `libs` — вход только через `index.ts`, `core/` без React, вложенный `libs/` импортирует только его владелец; правила `libs` вынесены в `.dependency-cruiser.libs.cjs`). TS 7.0 не даёт dependency-cruiser нужного API, поэтому код разбирается парсером SWC (`@swc/core`). При новой архитектурной договорённости добавляйте правило туда же.
 - Везде TypeScript 7 с `verbatimModuleSyntax` (используйте `import type` / inline-модификатор `type`).
 - **web**: `erasableSyntaxOnly` (без enum, namespace и parameter properties). Алиас `~/*` → `apps/web/src/*` (vite.config.ts, tsconfig.json, tsconfig.app.json).
 - **api** — модули и компиляция:
@@ -59,28 +59,27 @@ Git-хуки (Husky): `pre-commit` запускает lint-staged (oxlint --fix 
 
 ### web (`apps/web/src`)
 
-Структура по дереву UI в духе Simple Architecture (см. `.claude/rules/architecture.md`). `app/` содержит только дерево UI; общее для независимых поддеревьев лежит рядом с ним в `src/` (`stores/`, `components/`, `hooks/`), технические модули — `api/`, `lib/`, `ui-kit/`. `logic/` компонента приватна: её импортирует только сам компонент (проверяет `pnpm lint:deps`).
+Структура по дереву UI в духе Simple Architecture (см. `.claude/rules/architecture.md`). `app/` содержит только дерево UI; общее для независимых поддеревьев лежит рядом с ним в `src/` (`stores/`, `components/`, `libs/`), примитивы — в `ui-kit/`. `libs/` — модули интеграции с внешним миром (`index.ts`, `core/`, `adapters/`, раздел 4 в `architecture.md`); как и `stores/`, лежат у ближайшего общего владельца потребителей. `logic/` компонента приватна: её импортирует только сам компонент (проверяет `pnpm lint:deps`).
 
 - `main.tsx` — точка входа; монтирует `App` в `StrictMode` и `BrowserRouter`, импортирует `index.css`.
-- `app/` — корень дерева UI (правила маршрутов — раздел 10 в `.claude/rules/architecture.md`):
+- `app/` — корень дерева UI (правила маршрутов — раздел 11 в `.claude/rules/architecture.md`):
   - `app.tsx` — рамка (`backdrop-side/`, `<main>`, `Toaster`) и маршруты `/login` → `login-page/`, `/*` → `main-page/`. `app/logic/` — `use-app` и Tasks `restore-session` (`GET /api/auth/me` при старте, сервер продлевает cookie) и `watch-session-expiry` (выход из сессии при 401 из `apiRequest`).
   - `login-page/` — форма входа, Task `log-in`.
   - `main-page/` — шапка `main-header/` (гостю — кнопка Sign in, пользователю — `user-menu/` с email и Logout, Task `log-out`; кнопка избранного) и вложенные маршруты: `/` → `show-search-page/`, `/favorites` → `favorite-page/`. `main-page/logic/use-main-page.ts` загружает избранное при входе (Task `load-favorites`), сбрасывает при выходе и передаёт шапке и странице избранного обработчики (`onFavoritesOpenChange`, `onBack`, `onRetry`) пропсами.
   - `main-page/components/` — `show-card` (Task `toggle-favorite`: оптимистичное обновление с откатом; гостю — `'sign-in-required'`, и Presenter открывает логин) и `feedback-message`. `main-page/stores/favorites.store.ts` — только `setStatus`, `setShows`, `reset`.
   - Шоу, снятые с избранного на этом экране, остаются на полке приглушёнными до ухода с экрана (`favorite-page/logic/use-retained-shows.ts`).
+  - `favorite-page/vhs-shelf/libs/viewport/` — ширина окна (`useViewportWidth` на `useSyncExternalStore`) и `getScrollBehavior` с учётом `prefers-reduced-motion`; нужен только полке.
 - `stores/session.store.ts` — `status: 'unknown' | 'authenticated' | 'anonymous'`, `user`, действия `signIn({ user })`, `signOut()`.
 - `components/session-gate/` — layout-маршрут доступа: пока сессия не проверена — спиннер, без сессии — редирект на `/login` с `state.from`, с сессией со страницы логина — обратно.
-- `hooks/use-sign-in-route.ts` — переход на логин с возвратом; нужен шапке и карточке.
-- `lib/paths.ts` — пути маршрутов и `LoginRouteState`.
-- `api/` — HTTP-клиент для бэкенда (`apiRequest`, `HttpError`, `onUnauthorized`). Сессия — HttpOnly-cookie, фронтенд токен не видит и не хранит.
-- `ui-kit/` — переиспользуемые примитивы shadcn/ui. **Это алиас `ui` для shadcn** (см. `components.json`): `pnpm dlx shadcn add <component>` запускается внутри `apps/web` и устанавливает компонент в `src/ui-kit/`.
-- `lib/` — общие технические утилиты. `cn` реэкспортируется из npm-пакета `cn` через `lib/utils.ts`.
+- `libs/navigation/` — пути маршрутов, `LoginRouteState` и `useSignInRoute` (переход на логин с возвратом; нужен шапке и карточке). View импортируют отсюда только пути.
+- `libs/api/` — бэкенд: `core/http-client.ts` (`apiRequest`, `HttpError`, `onUnauthorized`), `adapters/` (`auth`, `shows`, `favorites`, `toApiFailure` → `{ kind, message }`). Tasks не видят HTTP-статусов, только `kind`. Сессия — HttpOnly-cookie, фронтенд токен не видит и не хранит.
+- `ui-kit/` — переиспользуемые примитивы shadcn/ui. **Это алиас `ui` для shadcn** (см. `components.json`): `pnpm dlx shadcn add <component>` запускается внутри `apps/web` и устанавливает компонент в `src/ui-kit/`. `ui-kit/utils.ts` реэкспортирует `cn` из npm-пакета `cn`; алиасы shadcn `utils`, `lib`, `hooks` указывают внутрь `ui-kit/`, поэтому `src/lib/` и `src/hooks/` не появляются.
 - `index.css` — точка входа Tailwind 4, токены темы shadcn в CSS-переменных (oklch), тёмная тема через класс `.dark`, подключение шрифтов.
 
 Поиск (`main-page/show-search-page/`), фильтрация и пагинация выполняются на сервере, хранилища у поиска нет:
 
 - Критерии — в URL: `?q=&genre=&page=` (те же имена, что у `GET /api/shows`). `logic/use-search-criteria.ts` читает их и меняет: `setQuery` (с `replace`, сбрасывает жанр и страницу), `setGenre` (сбрасывает страницу), `setPage`.
-- Task `searchShows(criteria, signal)` возвращает `{ status: 'loaded', results } | { status: 'failed', failure } | { status: 'cancelled' }`; `failure.reason` (`offline`, `rate-limited`, `unavailable`, `server-error`, `rejected`) скрывает HTTP, текст даёт `describeSearchFailure`.
+- Task `searchShows(criteria, signal)` возвращает `{ status: 'loaded', results } | { status: 'failed', failure } | { status: 'cancelled' }`; `failure.reason` (`offline`, `rate-limited`, `unavailable`, `server-error`, `rejected`) Task строит из `toApiFailure(reason).kind`, текст даёт `describeSearchFailure`.
 - `logic/use-search-results.ts` вызывает Task при смене критериев, отменяет устаревший запрос и держит последний ответ, пока грузится следующий или если он упал. `isLoading` вычисляется: ответ ещё не пришёл для текущих критериев.
 - `useShowSearchPage` — Presenter страницы: считает статус и передаёт детям (`SearchBar`, `GenreChips`, `SearchFeedback`, `ShowList`, `ResultsPagination`) данные и обработчики пропсами. `SearchBar` держит введённый текст локально и отправляет его с debounce 400 мс.
 
