@@ -245,19 +245,24 @@ Zustand используется как основной менеджер раз
 ```text
 src/
 ├── stores/                          # session.store.ts — нужна всему приложению
-├── components/                      # session-gate/ — используется App и MainPage
 ├── libs/                            # интеграции, нужные независимым поддеревьям
 │   └── api/                         # бэкенд: core/http-client, adapters/ (auth, shows, favorites, to-api-failure)
 ├── ui-kit/                          # примитивы shadcn и utils.ts (cn)
 └── app/                             # только дерево UI
-    ├── app.tsx                      # рамка приложения, маршруты /login и /*
-    ├── logic/                       # use-app.ts, tasks/ восстановления сессии
-    ├── backdrop-side/
+    ├── app.router.ts                # createBrowserRouter + revalidate при смене сессии
+    ├── app.route.ts                 # корневой маршрут: App, HydrateFallback, middleware, children
+    ├── app.tsx                      # Toaster + <Outlet /> в рамке
+    ├── app-fallback.tsx             # рамка со спиннером, пока восстанавливается сессия
+    ├── logic/                       # use-app.ts, middleware/ensure-session.ts, tasks/
+    ├── app-frame/                   # рамка: <main> и backdrop-side/
     ├── login-page/
-    │   └── logic/tasks/log-in.ts
+    │   ├── login-page.route.ts      # path 'login', middleware requireGuest, lazy
+    │   └── logic/                   # middleware/require-guest.ts, tasks/log-in.ts
     └── main-page/
-        ├── main-page.tsx            # шапка + вложенные маршруты страниц
-        ├── logic/                   # use-main-page.ts, use-favorites-route.ts, tasks/load-favorites.ts
+        ├── main-page.route.ts       # index, favorites (requireUser, lazy), * → /
+        ├── main-page.outlet.ts      # тип обработчиков, которые страницы берут из outlet
+        ├── main-page.tsx            # шапка + <Outlet context>
+        ├── logic/                   # use-main-page.ts, use-favorites-route.ts, middleware/require-user.ts, tasks/load-favorites.ts
         ├── stores/                  # favorites.store.ts — нужна только поддереву main-page
         ├── components/              # show-card/ (logic/tasks/toggle-favorite.ts), feedback-message/
         ├── main-header/
@@ -351,13 +356,18 @@ show-search-page/
 ## 11. Маршрутизация и доступ
 
 - Маршрутизация — React Router. Пути — строки в месте использования, общих констант путей нет: путь — часть URL, то есть публичный контракт. Внутри поддерева маршруты объявляются относительно владельца (`path="favorites"`).
-- Маршруты объявляет компонент, который владеет страницами, — через вложенные `<Routes>`. Так дерево папок повторяет дерево UI: `app.tsx` объявляет `/login` и `/*`, а `main-page.tsx` — свои страницы (`/`, `/favorites`), которые лежат внутри `main-page/`.
-- Навигацией (`useNavigate`) управляют Presenter-ы. View может рендерить `<Navigate>` или `<Outlet>` по готовому решению своего Presenter.
-- Переходы — хук в `logic/` ближайшего общего владельца потребителей, детям передаются обработчики пропсами (`main-page/logic/use-favorites-route.ts` и `use-sign-in-route.ts`; шапка, страницы и карточка получают `onFavoritesOpenChange`, `onBack`, `onSignIn`). Адрес возврата после входа передаётся в query: `/login?from=<путь и query>`; читающий проверяет, что это внутренний путь (начинается с `/`, но не с `//`).
+- Роутер — data router (`createBrowserRouter` в `app/app.router.ts`, `RouterProvider` в `main.tsx`). JSX-маршрутов (`<Routes>`, `<Route>`) нет.
+- **Модуль маршрута** `<name>.route.ts` лежит рядом с компонентом-владельцем и описывает его маршрут: путь, `Component` или `lazy`, `middleware`, `HydrateFallback`, `children`. Родитель собирает маршруты детей в `children` (`app.route.ts` → `loginPageRoute`, `mainPageRoute`), поэтому дерево маршрутов повторяет дерево папок.
+- Модуль маршрута только собирает: импортирует свой компонент, свой `logic/middleware/` и модули маршрутов детей. Модуль маршрута импортирует только родительский модуль маршрута, а View и Presenter-ы — никогда.
+- Страницы, которые редко нужны при первом входе, подключаются через `lazy` (`login`, `favorites`). `middleware` объявляется статически: в `lazy`-функции его вернуть нельзя.
+- **Middleware** — обычные функции в `logic/middleware/` владельца маршрута: читают хранилище через `getState()`, вызывают Tasks своего компонента и бросают `redirect`. React, хуки и компоненты им недоступны.
+- Доступ проверяется до рендера: `requireUser` на `favorites`, `requireGuest` на `login`. Корневой `ensureSession` ждёт восстановления сессии, а пока оно идёт, показывается `HydrateFallback`. Страницы и компоненты доступ не проверяют.
+- Middleware срабатывает только при навигации. Поэтому `app.router.ts` подписан на смену `status` сессии и вызывает `router.revalidate()`: вход, выход и истечение сессии сразу проверяются заново, без переходов в Presenter-ах.
+- Навигацией (`useNavigate`) управляют Presenter-ы. View рендерит `<Outlet>`.
+- Переходы — хук в `logic/` ближайшего общего владельца потребителей (`main-page/logic/use-favorites-route.ts` и `use-sign-in-route.ts`). Детям, которых он рендерит сам, владелец передаёт обработчики пропсами (шапка получает `onFavoritesOpenChange`, `onSignIn`). Дочерним маршрутам — через `<Outlet context>`: тип контекста лежит в `<owner>.outlet.ts`, а Presenter страницы читает его через `useOutletContext<MainPageOutlet>()` и дальше передаёт пропсами (`onBack`, `onRetry`, `onSignIn`). Адрес возврата после входа передаётся в query: `/login?from=<путь и query>`; читающий проверяет, что это внутренний путь (начинается с `/`, но не с `//`).
 - Критерии, которые должны жить в адресе (поиск, фильтр, страница), читаются и меняются хуком владельца поверх `useSearchParams` (`use-search-criteria.ts`); дочерние компоненты получают значения и обработчики пропсами.
 - Tasks не навигируют: если сценарий требует перехода, Task возвращает результат по контракту (`toggleFavorite` → `'sign-in-required'`), а переход выполняет Presenter.
-- Доступ к страницам проверяет layout-маршрут `src/components/session-gate` (`access="user" | "guest"`), а не сами страницы.
-- Данные сессии (`status`, `user`) живут в `src/stores/session.store.ts`; вход, выход и восстановление сессии — Tasks их владельцев (`login-page`, `user-menu`, `app`). Токен хранится в HttpOnly-cookie и в коде фронтенда не появляется.
+- Данные сессии (`status`, `user`) живут в `src/stores/session.store.ts`; вход, выход и восстановление сессии — Tasks их владельцев (`login-page`, `user-menu`, `app`; восстановление вызывает `ensureSession`). Токен хранится в HttpOnly-cookie и в коде фронтенда не появляется.
 
 ## 12. Архитектурные решения
 
