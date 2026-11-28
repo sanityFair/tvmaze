@@ -101,7 +101,7 @@ Tasks инкапсулируют действия, выполняемые сис
 
 - Контракт задают потребители — Presenter и Task, а модуль под него подстраивается. Модуль не знает о сценариях, экранах и хранилищах приложения, но его адаптеры повторяют форму, которую требует потребитель.
 - View и Store с `libs` не связаны. Результат интеграции в хранилище кладёт Task, в разметку его передаёт Presenter.
-- Модуль называется по возможности, которую даёт (`api`, `viewport`, `location`), а не по технологии. Суффиксы `manager` и `helper` не используются.
+- Модуль называется по возможности, которую даёт (`api`, `feature-flags`, `viewport`, `plural`, `location`), а не по технологии. Суффиксы `manager` и `helper` не используются.
 
 ### Расположение
 
@@ -125,12 +125,12 @@ Tasks инкапсулируют действия, выполняемые сис
 
 ### Шпаргалка: `core` и `adapters`
 
-| Критерий             | `core`                                                                                                    | `adapters`                                                                                                                                   |
-| -------------------- | --------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Зависимость от React | Нет                                                                                                       | Может быть: хуки для Presenter, функции для Task                                                                                             |
-| Результат            | Общие значения; сырые данные допустимы только внутри модуля                                               | Приведён к контракту потребителя; сырые данные наружу не выходят                                                                             |
-| Частота правок       | Низкая: меняется вместе с внешним API или платформой                                                      | Выше: меняется вслед за потребителями                                                                                                        |
-| Примеры              | `apiRequest`, `subscribeToResize`, `getViewportWidth`, `getCurrentCoordinates`, `getAddressByCoordinates` | `fetchShowsPage`, `toApiFailure`, `useViewportWidth`, `getScrollBehavior`, `convertRawAddressToAddress`, `useCurrentAddress`, `useIsDesktop` |
+| Критерий             | `core`                                                                                                                        | `adapters`                                                                                                                                                                         |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Зависимость от React | Нет                                                                                                                           | Может быть: хуки для Presenter, функции для Task                                                                                                                                   |
+| Результат            | Общие значения; сырые данные допустимы только внутри модуля                                                                   | Приведён к контракту потребителя; сырые данные наружу не выходят                                                                                                                   |
+| Частота правок       | Низкая: меняется вместе с внешним API или платформой                                                                          | Выше: меняется вслед за потребителями                                                                                                                                              |
+| Примеры              | `apiRequest`, `subscribeToFlags`, `subscribeToResize`, `getViewportWidth`, `getCurrentCoordinates`, `getAddressByCoordinates` | `fetchShowsPage`, `toApiFailure`, `loadFeatureFlags`, `useFeatureFlag`, `useViewportWidth`, `getScrollBehavior`, `convertRawAddressToAddress`, `useCurrentAddress`, `useIsDesktop` |
 
 ### Структура модуля
 
@@ -142,6 +142,15 @@ src/libs/api/
 └── adapters/
     ├── auth.ts  shows.ts  favorites.ts
     └── to-api-failure.ts            # ошибка запроса → { kind, message }
+
+src/libs/feature-flags/
+├── index.ts
+├── core/
+│   ├── default-flags.ts             # значения, пока сервер не ответил
+│   └── flags-source.ts              # снимок, подписчики, один EventSource на /api/feature-flags/stream
+└── adapters/
+    ├── load-feature-flags.ts        # для middleware: загрузить снимок до первого рендера
+    └── use-feature-flag.ts          # для Presenter: useSyncExternalStore по одному флагу
 
 libs/location/
 ├── index.ts
@@ -162,7 +171,8 @@ libs/location/
 - **`core`** не зависит от фреймворка и переносится в проект на другом стеке без правок, туда пишутся только новые адаптеры. Стабильный `core` защищён от правок в часто меняющихся адаптерах.
 - **Хук-адаптер** только связывает модуль с React: состояния, подписка, колбэк. Логику он берёт из обычных функций.
 - **Подписка на внешний источник** — через `useSyncExternalStore`: `subscribe` и `getSnapshot` лежат в `core`, ререндер происходит, только если снимок изменился. Если значение нужно прочитать один раз (по клику), рядом с хуком лежит функция-аналог (`useIsDesktop` / `getIsDesktop`).
-- **Маленький модуль** без преобразований и без деления на потребителей может состоять из `index.ts` и нескольких файлов без `core/` и `adapters/` (например, модуль с одной подпиской на событие браузера). Делить стоит, когда появляется что разделять.
+- **Маленький модуль** без преобразований и без деления на потребителей может состоять из `index.ts` и нескольких файлов без `core/` и `adapters/` (`main-page/libs/plural`: `Intl.PluralRules` и `formatCount`). Делить стоит, когда появляется что разделять.
+- **Бэкенд** использует те же правила: `apps/api/src/libs/` (`tvmaze`, `session-token`), `core/` без Nest, Nest-провайдеры и перевод ошибок в HTTP-исключения — в `adapters/`. Модули фич (`shows`, `favorites`, `auth`) импортируют только `libs/<module>/index.js`.
 - Модули `libs` зависят друг от друга только через `index.ts` и без циклов.
 
 ## 5. Управление состоянием (Zustand)
@@ -246,7 +256,8 @@ Zustand используется как основной менеджер раз
 src/
 ├── stores/                          # session.store.ts — нужна всему приложению
 ├── libs/                            # интеграции, нужные независимым поддеревьям
-│   └── api/                         # бэкенд: core/http-client, adapters/ (auth, shows, favorites, to-api-failure)
+│   ├── api/                         # бэкенд: core/http-client, adapters/ (auth, shows, favorites, feature-flags, to-api-failure)
+│   └── feature-flags/               # снимок флагов и SSE — грузит корневой middleware, читает карточка
 ├── ui-kit/                          # примитивы shadcn и utils.ts (cn)
 └── app/                             # только дерево UI
     ├── app.router.ts                # createBrowserRouter + revalidate при смене сессии
@@ -264,7 +275,8 @@ src/
         ├── main-page.tsx            # шапка + <Outlet context>
         ├── logic/                   # use-main-page.ts, use-favorites-route.ts, middleware/require-user.ts, tasks/load-favorites.ts
         ├── stores/                  # favorites.store.ts — нужна только поддереву main-page
-        ├── components/              # show-card/ (logic/tasks/toggle-favorite.ts), feedback-message/
+        ├── libs/plural/             # formatCount — нужен шапке, поиску и избранному
+        ├── components/              # show-card/ (classic-card/, tape-card/, logic/tasks/toggle-favorite.ts), feedback-message/
         ├── main-header/
         │   └── user-menu/           # logic/tasks/log-out.ts
         ├── show-search-page/
@@ -360,8 +372,8 @@ show-search-page/
 - **Модуль маршрута** `<name>.route.ts` лежит рядом с компонентом-владельцем и описывает его маршрут: путь, `Component` или `lazy`, `middleware`, `HydrateFallback`, `children`. Родитель собирает маршруты детей в `children` (`app.route.ts` → `loginPageRoute`, `mainPageRoute`), поэтому дерево маршрутов повторяет дерево папок.
 - Модуль маршрута только собирает: импортирует свой компонент, свой `logic/middleware/` и модули маршрутов детей. Модуль маршрута импортирует только родительский модуль маршрута, а View и Presenter-ы — никогда.
 - Страницы, которые редко нужны при первом входе, подключаются через `lazy` (`login`, `favorites`). `middleware` объявляется статически: в `lazy`-функции его вернуть нельзя.
-- **Middleware** — обычные функции в `logic/middleware/` владельца маршрута: читают хранилище через `getState()`, вызывают Tasks своего компонента и бросают `redirect`. React, хуки и компоненты им недоступны.
-- Доступ проверяется до рендера: `requireUser` на `favorites`, `requireGuest` на `login`. Корневой `ensureSession` ждёт восстановления сессии, а пока оно идёт, показывается `HydrateFallback`. Страницы и компоненты доступ не проверяют.
+- **Middleware** — обычные функции в `logic/middleware/` владельца маршрута: читают хранилище через `getState()`, вызывают Tasks своего компонента или функции-адаптеры `libs` и бросают `redirect`. React, хуки и компоненты им недоступны.
+- Доступ проверяется до рендера: `requireUser` на `favorites`, `requireGuest` на `login`. Корневые `ensureFeatureFlags` и `ensureSession` грузят флаги и сессию параллельно (`Promise.all([load, next()])`), а пока они идут, показывается `HydrateFallback`. Страницы и компоненты доступ не проверяют.
 - Middleware срабатывает только при навигации. Поэтому `app.router.ts` подписан на смену `status` сессии и вызывает `router.revalidate()`: вход, выход и истечение сессии сразу проверяются заново, без переходов в Presenter-ах.
 - Навигацией (`useNavigate`) управляют Presenter-ы. View рендерит `<Outlet>`.
 - Переходы — хук в `logic/` ближайшего общего владельца потребителей (`main-page/logic/use-favorites-route.ts` и `use-sign-in-route.ts`). Детям, которых он рендерит сам, владелец передаёт обработчики пропсами (шапка получает `onFavoritesOpenChange`, `onSignIn`). Дочерним маршрутам — через `<Outlet context>`: тип контекста лежит в `<owner>.outlet.ts`, а Presenter страницы читает его через `useOutletContext<MainPageOutlet>()` и дальше передаёт пропсами (`onBack`, `onRetry`, `onSignIn`). Адрес возврата после входа передаётся в query: `/login?from=<путь и query>`; читающий проверяет, что это внутренний путь (начинается с `/`, но не с `//`).
@@ -369,7 +381,14 @@ show-search-page/
 - Tasks не навигируют: если сценарий требует перехода, Task возвращает результат по контракту (`toggleFavorite` → `'sign-in-required'`), а переход выполняет Presenter.
 - Данные сессии (`status`, `user`) живут в `src/stores/session.store.ts`; вход, выход и восстановление сессии — Tasks их владельцев (`login-page`, `user-menu`, `app`; восстановление вызывает `ensureSession`). Токен хранится в HttpOnly-cookie и в коде фронтенда не появляется.
 
-## 12. Архитектурные решения
+## 12. Фича-флаги
+
+- Флаг объявляется в двух местах: тип значения — в `FeatureFlags` (`packages/contracts`), допустимые значения и значение по умолчанию — в реестре API (`feature-flags/logic/flag-registry.ts`). Значение по умолчанию для фронтенда — в `libs/feature-flags/core/default-flags.ts`.
+- Значения хранятся в памяти API, как избранное. Меняются из браузера: `GET /api/feature-flags/:name/set?value=…` и `/:name/reset`. Клиенты узнают об изменении по SSE (`/api/feature-flags/stream`), без перезагрузки.
+- Флаг читает только Presenter через `useFeatureFlag(name)` и отдаёт View готовое значение. Tasks и Store флагов не знают.
+- Разные варианты интерфейса — дочерние View одного компонента с общим Presenter-ом (`show-card/classic-card`, `show-card/tape-card`, тип данных — `show-card-model.ts`), а не условия по всей разметке.
+
+## 13. Архитектурные решения
 
 Перед созданием компонента, хука или модуля необходимо:
 
