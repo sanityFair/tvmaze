@@ -1,7 +1,6 @@
 import type { ShowsPage } from '@tvmaze/contracts';
 
-import { HttpError } from '~/libs/api';
-import { fetchShowsPage } from '~/libs/api';
+import { fetchShowsPage, toApiFailure } from '~/libs/api';
 
 const PAGE_SIZE = 3;
 
@@ -21,11 +20,16 @@ export type SearchShowsResult =
   | { status: 'cancelled' };
 
 const toFailure = (reason: unknown): SearchFailure => {
-  if (!(reason instanceof HttpError)) return { reason: 'offline' };
-  if (reason.status === 429) return { reason: 'rate-limited' };
-  if (reason.status === 502) return { reason: 'unavailable' };
-  if (reason.status >= 500) return { reason: 'server-error' };
-  return { reason: 'rejected', message: reason.message };
+  const { kind, message } = toApiFailure(reason);
+  switch (kind) {
+    case 'offline':
+    case 'rate-limited':
+    case 'unavailable':
+    case 'server-error':
+      return { reason: kind };
+    default:
+      return { reason: 'rejected', message };
+  }
 };
 
 export const searchShows = async (

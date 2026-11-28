@@ -30,9 +30,6 @@ export class HttpError extends Error {
   }
 }
 
-export const hasHttpStatus = (error: unknown, status: number): boolean =>
-  error instanceof HttpError && error.status === status;
-
 export const toQueryString = (params: QueryParams = {}): string => {
   const searchParams = new URLSearchParams();
 

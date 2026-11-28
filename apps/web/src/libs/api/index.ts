@@ -1,4 +1,5 @@
-export { apiRequest, HttpError, hasHttpStatus, onUnauthorized } from './core/http-client';
+export { apiRequest, onUnauthorized } from './core/http-client';
 export { fetchCurrentUser, login, logout } from './adapters/auth';
 export { addFavorite, fetchFavorites, removeFavorite } from './adapters/favorites';
 export { fetchShowsPage } from './adapters/shows';
+export { type ApiFailure, type ApiFailureKind, toApiFailure } from './adapters/to-api-failure';

@@ -1,8 +1,7 @@
 import type { Show } from '@tvmaze/contracts';
 
 import { useFavoritesStore } from '~/app/main-page/stores/favorites.store';
-import { addFavorite, removeFavorite } from '~/libs/api';
-import { hasHttpStatus } from '~/libs/api';
+import { addFavorite, removeFavorite, toApiFailure } from '~/libs/api';
 import { useSessionStore } from '~/stores/session.store';
 
 export type FavoriteChange = 'added' | 'removed';
@@ -40,7 +39,7 @@ export const toggleFavorite = async ({ show }: { show: Show }): Promise<ToggleFa
     return wasFavorite ? 'removed' : 'added';
   } catch (reason) {
     markFavorite(show, wasFavorite);
-    const isSessionExpired = hasHttpStatus(reason, 401);
+    const isSessionExpired = toApiFailure(reason).kind === 'unauthorized';
     return isSessionExpired ? 'sign-in-required' : null;
   } finally {
     pendingShowIds.delete(show.id);

@@ -1,5 +1,4 @@
-import { login } from '~/libs/api';
-import { hasHttpStatus } from '~/libs/api';
+import { login, toApiFailure } from '~/libs/api';
 import { useSessionStore } from '~/stores/session.store';
 
 export type LogInResult = 'signed-in' | 'invalid-email' | 'failed';
@@ -12,7 +11,7 @@ export const logIn = async ({ email }: { email: string }): Promise<LogInResult> 
     session.signIn({ user });
     return 'signed-in';
   } catch (reason) {
-    const isInvalidEmail = hasHttpStatus(reason, 400);
+    const isInvalidEmail = toApiFailure(reason).kind === 'invalid-request';
     return isInvalidEmail ? 'invalid-email' : 'failed';
   }
 };
