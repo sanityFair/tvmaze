@@ -1,7 +1,7 @@
 import { Route, Routes } from 'react-router';
 
 import { SessionGate } from '~/components/session-gate/session-gate';
-import { LOGIN_PATH } from '~/lib/paths';
+import { LOGIN_PATH } from '~/libs/navigation';
 import { Toaster } from '~/ui-kit/toast';
 
 import { BackdropSide } from './backdrop-side/backdrop-side';

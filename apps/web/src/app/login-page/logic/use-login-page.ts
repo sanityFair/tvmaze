@@ -1,7 +1,7 @@
 import { type ChangeEvent, type FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import { HOME_PATH } from '~/lib/paths';
+import { HOME_PATH } from '~/libs/navigation';
 
 import { logIn } from './tasks/log-in';
 

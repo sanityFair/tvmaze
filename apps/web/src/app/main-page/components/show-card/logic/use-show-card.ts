@@ -1,7 +1,7 @@
 import type { Show } from '@tvmaze/contracts';
 
 import { selectIsFavorite, useFavoritesStore } from '~/app/main-page/stores/favorites.store';
-import { useSignInRoute } from '~/hooks/use-sign-in-route';
+import { useSignInRoute } from '~/libs/navigation';
 
 import { notifyFavoriteChange } from './notify-favorite-change';
 import { toggleFavorite } from './tasks/toggle-favorite';

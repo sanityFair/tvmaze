@@ -1,7 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router';
 
 import { SessionGate } from '~/components/session-gate/session-gate';
-import { FAVORITES_PATH, HOME_PATH } from '~/lib/paths';
+import { FAVORITES_PATH, HOME_PATH } from '~/libs/navigation';
 
 import { FavoritePage } from './favorite-page/favorite-page';
 import { useMainPage } from './logic/use-main-page';

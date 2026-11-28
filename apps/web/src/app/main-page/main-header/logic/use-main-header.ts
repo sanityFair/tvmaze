@@ -1,4 +1,4 @@
-import { useSignInRoute } from '~/hooks/use-sign-in-route';
+import { useSignInRoute } from '~/libs/navigation';
 import { selectSessionStatus, useSessionStore } from '~/stores/session.store';
 
 import { selectFavoritesCount, useFavoritesStore } from '../../stores/favorites.store';

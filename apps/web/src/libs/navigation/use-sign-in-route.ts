@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router';
 
-import { LOGIN_PATH, type LoginRouteState } from '~/lib/paths';
+import { LOGIN_PATH, type LoginRouteState } from './paths';
 
 export const useSignInRoute = () => {
   const navigate = useNavigate();

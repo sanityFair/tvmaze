@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 
-import { FAVORITES_PATH, HOME_PATH } from '~/lib/paths';
+import { FAVORITES_PATH, HOME_PATH } from '~/libs/navigation';
 import { selectUserEmail, useSessionStore } from '~/stores/session.store';
 
 import { logOut } from './tasks/log-out';
