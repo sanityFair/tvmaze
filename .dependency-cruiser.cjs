@@ -89,13 +89,13 @@ module.exports = {
     ),
     rule(
       'middleware-uses-own-logic',
-      "Route middleware imports only its own component's logic/ (section 11).",
+      "Route middleware imports only its own component's logic/ (section 7).",
       { path: `${WEB}/(.+)/logic/middleware/` },
       { path: `${WEB}/.+/logic/`, pathNot: `${WEB}/$1/logic/` },
     ),
     rule(
       'app-subtrees-are-independent',
-      'Children of app/ do not import each other; shared code lives in src/ (sections 7, 9).',
+      'Children of app/ do not import each other; shared code lives in src/ (section 6).',
       { path: `${APP}/([^/]+)/` },
       { path: `${APP}/[^/]+/`, pathNot: `${APP}/$1/` },
     ),
