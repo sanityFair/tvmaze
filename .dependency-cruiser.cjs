@@ -1,4 +1,5 @@
 const libsRules = require('./.dependency-cruiser.libs.cjs');
+const routesRules = require('./.dependency-cruiser.routes.cjs');
 
 const WEB = '^apps/web/src';
 const APP = `${WEB}/app`;
@@ -105,6 +106,7 @@ module.exports = {
       { path: `${APP}/main-page/[^/]+/`, pathNot: `${APP}/main-page/($1|stores|components|libs)/` },
     ),
     ...libsRules({ WEB, rule }),
+    ...routesRules({ WEB, rule }),
   ],
   options: {
     doNotFollow: { path: 'node_modules' },
