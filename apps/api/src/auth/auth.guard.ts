@@ -6,8 +6,8 @@ import {
 } from '@nestjs/common';
 import type { IncomingMessage } from 'node:http';
 
+import { readSessionToken } from '../libs/session-token/index.js';
 import { readSessionCookie } from './logic/session-cookie.js';
-import { readSessionToken } from './logic/session-token.js';
 
 export type AuthenticatedRequest = IncomingMessage & { userEmail?: string };
 

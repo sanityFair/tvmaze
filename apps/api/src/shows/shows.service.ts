@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { ShowsPage } from '@tvmaze/contracts';
 
-import { TvMazeClient } from '../tvmaze/tvmaze.client.js';
+import { TvMazeClient } from '../libs/tvmaze/index.js';
 import { collectGenres } from './logic/collect-genres.js';
 import type { ShowsQuery } from './logic/parse-shows-query.js';
 import { slicePage } from './logic/slice-page.js';

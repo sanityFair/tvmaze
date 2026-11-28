@@ -2,11 +2,11 @@ import { Body, Controller, Get, HttpCode, Post, Res, UseGuards } from '@nestjs/c
 import type { SessionResponse } from '@tvmaze/contracts';
 import type { ServerResponse } from 'node:http';
 
+import { createSessionToken } from '../libs/session-token/index.js';
 import { AuthGuard } from './auth.guard.js';
 import { CurrentUser } from './current-user.decorator.js';
 import { parseEmail } from './logic/parse-email.js';
 import { clearSessionCookie, writeSessionCookie } from './logic/session-cookie.js';
-import { createSessionToken } from './logic/session-token.js';
 
 @Controller('auth')
 export class AuthController {

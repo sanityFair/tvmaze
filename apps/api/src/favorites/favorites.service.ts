@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import type { Show } from '@tvmaze/contracts';
 
-import { TvMazeClient } from '../tvmaze/tvmaze.client.js';
+import { TvMazeClient } from '../libs/tvmaze/index.js';
 
 type FavoriteEntry = {
   show: Show;

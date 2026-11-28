@@ -1,7 +1,7 @@
 import type { Show } from '@tvmaze/contracts';
 
-import { htmlToText } from './html-to-text.js';
-import type { TvMazeShow } from './tvmaze.types.js';
+import { htmlToText } from '../core/html-to-text.js';
+import type { TvMazeShow } from '../core/tvmaze.types.js';
 
 export const toShow = (show: TvMazeShow): Show => ({
   id: show.id,

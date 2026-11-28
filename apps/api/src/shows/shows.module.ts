@@ -1,6 +1,6 @@
 import { Module } from '@nestjs/common';
 
-import { TvMazeModule } from '../tvmaze/tvmaze.module.js';
+import { TvMazeModule } from '../libs/tvmaze/index.js';
 import { ShowsController } from './shows.controller.js';
 import { ShowsService } from './shows.service.js';
 

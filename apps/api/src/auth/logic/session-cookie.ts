@@ -1,6 +1,6 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
-import { SESSION_TTL_MS } from './session-token.js';
+import { SESSION_TTL_MS } from '../../libs/session-token/index.js';
 
 const SESSION_COOKIE = 'tvmaze_session';
 
