@@ -1,7 +1,7 @@
 import type { ShowsPage } from '@tvmaze/contracts';
 
-import { HttpError } from '~/api/http-client';
-import { fetchShowsPage } from '~/api/shows';
+import { HttpError } from '~/libs/api';
+import { fetchShowsPage } from '~/libs/api';
 
 const PAGE_SIZE = 3;
 

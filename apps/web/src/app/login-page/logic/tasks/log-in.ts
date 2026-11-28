@@ -1,5 +1,5 @@
-import { login } from '~/api/auth';
-import { hasHttpStatus } from '~/api/http-client';
+import { login } from '~/libs/api';
+import { hasHttpStatus } from '~/libs/api';
 import { useSessionStore } from '~/stores/session.store';
 
 export type LogInResult = 'signed-in' | 'invalid-email' | 'failed';

@@ -1,4 +1,4 @@
-import { fetchFavorites } from '~/api/favorites';
+import { fetchFavorites } from '~/libs/api';
 import { useSessionStore } from '~/stores/session.store';
 
 import { useFavoritesStore } from '../../stores/favorites.store';

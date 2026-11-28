@@ -1,4 +1,4 @@
-import { onUnauthorized } from '~/api/http-client';
+import { onUnauthorized } from '~/libs/api';
 import { useSessionStore } from '~/stores/session.store';
 
 export const watchSessionExpiry = (): (() => void) => {

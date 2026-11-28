@@ -1,6 +1,6 @@
 import type { Show } from '@tvmaze/contracts';
 
-import { apiRequest } from './http-client';
+import { apiRequest } from '../core/http-client';
 
 type FavoriteRequest = { showId: number };
 

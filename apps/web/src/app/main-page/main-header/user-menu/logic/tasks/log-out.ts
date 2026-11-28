@@ -1,4 +1,4 @@
-import { logout } from '~/api/auth';
+import { logout } from '~/libs/api';
 import { useSessionStore } from '~/stores/session.store';
 
 export const logOut = async (): Promise<void> => {

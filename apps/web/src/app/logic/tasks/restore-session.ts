@@ -1,4 +1,4 @@
-import { fetchCurrentUser } from '~/api/auth';
+import { fetchCurrentUser } from '~/libs/api';
 import { useSessionStore } from '~/stores/session.store';
 
 export const restoreSession = async (): Promise<void> => {

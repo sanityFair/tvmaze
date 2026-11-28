@@ -1,8 +1,8 @@
 import type { Show } from '@tvmaze/contracts';
 
-import { addFavorite, removeFavorite } from '~/api/favorites';
-import { hasHttpStatus } from '~/api/http-client';
 import { useFavoritesStore } from '~/app/main-page/stores/favorites.store';
+import { addFavorite, removeFavorite } from '~/libs/api';
+import { hasHttpStatus } from '~/libs/api';
 import { useSessionStore } from '~/stores/session.store';
 
 export type FavoriteChange = 'added' | 'removed';
