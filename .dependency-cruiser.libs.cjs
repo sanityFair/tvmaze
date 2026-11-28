@@ -33,9 +33,20 @@ module.exports = ({ WEB, rule }) => {
     ),
     rule(
       'libs-core-is-framework-free',
-      'core/ has no React and does not depend on adapters/ (section 4).',
+      'core/ has no React or Nest and does not depend on adapters/ (section 4).',
       { path: '/libs/[^/]+/core/' },
-      { path: ['(^|/)node_modules/(react|react-dom|react-router)/', '/libs/[^/]+/adapters/'] },
+      {
+        path: [
+          '(^|/)node_modules/(react|react-dom|react-router|@nestjs/[^/]+)/',
+          '/libs/[^/]+/adapters/',
+        ],
+      },
+    ),
+    rule(
+      'api-libs-do-not-know-features',
+      'api libs serve feature modules and never import them.',
+      { path: '^apps/api/src/libs/' },
+      { path: '^apps/api/src/', pathNot: '^apps/api/src/libs/' },
     ),
     rule(
       'libs-are-imported-via-index',
