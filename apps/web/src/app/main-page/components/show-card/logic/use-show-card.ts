@@ -1,7 +1,6 @@
 import type { Show } from '@tvmaze/contracts';
 
 import { selectIsFavorite, useFavoritesStore } from '~/app/main-page/stores/favorites.store';
-import { useSignInRoute } from '~/libs/navigation';
 
 import { notifyFavoriteChange } from './notify-favorite-change';
 import { toggleFavorite } from './tasks/toggle-favorite';
@@ -15,9 +14,8 @@ const getYears = ({ premiered, ended }: Show): string | null => {
   return start === end ? start : `${start}–${end}`;
 };
 
-export const useShowCard = (show: Show) => {
+export const useShowCard = (show: Show, onSignIn: () => void) => {
   const isFavorite = useFavoritesStore(selectIsFavorite(show.id));
-  const openSignIn = useSignInRoute();
   const rating = show.rating.average;
 
   return {
@@ -35,7 +33,7 @@ export const useShowCard = (show: Show) => {
     favoriteLabel: `Favorite ${show.name}`,
     onToggleFavorite: () => {
       toggleFavorite({ show }).then((result) => {
-        if (result === 'sign-in-required') openSignIn();
+        if (result === 'sign-in-required') onSignIn();
         else notifyFavoriteChange(show, result);
       });
     },

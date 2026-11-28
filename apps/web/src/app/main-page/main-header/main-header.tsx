@@ -9,9 +9,14 @@ import { UserMenu } from './user-menu/user-menu';
 type MainHeaderProps = {
   isFavoritesOpen: boolean;
   onFavoritesOpenChange: (open: boolean) => void;
+  onSignIn: () => void;
 };
 
-export const MainHeader = ({ isFavoritesOpen, onFavoritesOpenChange }: MainHeaderProps) => {
+export const MainHeader = ({
+  isFavoritesOpen,
+  onFavoritesOpenChange,
+  onSignIn,
+}: MainHeaderProps) => {
   const header = useMainHeader();
 
   return (
@@ -22,7 +27,7 @@ export const MainHeader = ({ isFavoritesOpen, onFavoritesOpenChange }: MainHeade
       {header.sessionStatus === 'anonymous' && (
         <Button
           variant="ghost"
-          onClick={header.onSignIn}
+          onClick={onSignIn}
           className="h-10 gap-2 rounded-full bg-white/5 px-4 hover:bg-white/10"
         >
           <SignInIcon aria-hidden />

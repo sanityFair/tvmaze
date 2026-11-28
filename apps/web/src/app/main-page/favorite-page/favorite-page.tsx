@@ -14,9 +14,10 @@ const MEDIA_CLASS = 'flex size-14 items-center justify-center rounded-full borde
 type FavoritePageProps = {
   onBack: () => void;
   onRetry: () => void;
+  onSignIn: () => void;
 };
 
-export const FavoritePage = ({ onBack, onRetry }: FavoritePageProps) => {
+export const FavoritePage = ({ onBack, onRetry, onSignIn }: FavoritePageProps) => {
   const favorites = useFavoritePage();
 
   return (
@@ -98,7 +99,7 @@ export const FavoritePage = ({ onBack, onRetry }: FavoritePageProps) => {
           />
           {favorites.selectedShow && (
             <div key={favorites.selectedShow.id} className="animate-rise">
-              <ShowCard show={favorites.selectedShow} />
+              <ShowCard show={favorites.selectedShow} onSignIn={onSignIn} />
             </div>
           )}
         </div>

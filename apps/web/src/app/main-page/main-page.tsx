@@ -16,14 +16,19 @@ export const MainPage = () => {
       <MainHeader
         isFavoritesOpen={page.isFavoritesOpen}
         onFavoritesOpenChange={page.onFavoritesOpenChange}
+        onSignIn={page.onSignIn}
       />
       <Routes>
-        <Route index element={<ShowSearchPage />} />
+        <Route index element={<ShowSearchPage onSignIn={page.onSignIn} />} />
         <Route element={<SessionGate access="user" />}>
           <Route
             path={FAVORITES_PATH}
             element={
-              <FavoritePage onBack={page.onCloseFavorites} onRetry={page.onRetryFavorites} />
+              <FavoritePage
+                onBack={page.onCloseFavorites}
+                onRetry={page.onRetryFavorites}
+                onSignIn={page.onSignIn}
+              />
             }
           />
         </Route>

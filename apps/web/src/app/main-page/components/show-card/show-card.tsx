@@ -8,10 +8,11 @@ import { useShowCard } from './logic/use-show-card';
 
 type ShowCardProps = {
   show: Show;
+  onSignIn: () => void;
 };
 
-export const ShowCard = ({ show }: ShowCardProps) => {
-  const card = useShowCard(show);
+export const ShowCard = ({ show, onSignIn }: ShowCardProps) => {
+  const card = useShowCard(show, onSignIn);
 
   return (
     <article className="group relative grid grid-cols-[5.5rem_1fr] gap-4 rounded-2xl border border-white/[0.07] bg-surface p-3 shadow-[inset_0_1px_0_rgb(255_255_255/0.04)] transition-[translate,border-color,box-shadow] duration-300 ease-out focus-within:border-white/25 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 hover:border-white/20 hover:shadow-[inset_0_1px_0_rgb(255_255_255/0.06),0_18px_40px_-20px_rgb(0_0_0/0.9)] sm:grid-cols-[8rem_1fr] sm:gap-6 sm:p-4">

@@ -5,7 +5,11 @@ import { SearchBar } from './search-bar/search-bar';
 import { SearchFeedback } from './search-feedback/search-feedback';
 import { ShowList } from './show-list/show-list';
 
-export const ShowSearchPage = () => {
+type ShowSearchPageProps = {
+  onSignIn: () => void;
+};
+
+export const ShowSearchPage = ({ onSignIn }: ShowSearchPageProps) => {
   const search = useShowSearchPage();
 
   return (
@@ -30,7 +34,12 @@ export const ShowSearchPage = () => {
           inlineErrorMessage={search.inlineErrorMessage}
         />
         {search.hasResults && (
-          <ShowList shows={search.shows} summary={search.summary} isUpdating={search.isLoading} />
+          <ShowList
+            shows={search.shows}
+            summary={search.summary}
+            isUpdating={search.isLoading}
+            onSignIn={onSignIn}
+          />
         )}
         {search.hasPages && (
           <ResultsPagination
