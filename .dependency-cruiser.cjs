@@ -1,6 +1,9 @@
+const libsRules = require('./.dependency-cruiser.libs.cjs');
+
 const WEB = '^apps/web/src';
 const APP = `${WEB}/app`;
-const SHARED = `${WEB}/(stores|components|hooks)/`;
+const SHARED = `${WEB}/(stores|components)/`;
+const LIBS = '/libs/';
 
 const rule = (name, comment, from, to) => ({ name, comment, severity: 'error', from, to });
 
@@ -35,27 +38,27 @@ module.exports = {
       { path: '^packages/contracts/', dependencyTypesNot: ['type-only'] },
     ),
     rule(
-      'technical-modules-stay-below',
-      'api/, lib/ and ui-kit/ know nothing about the application.',
-      { path: `${WEB}/(api|lib|ui-kit)/` },
-      { path: [`${APP}/`, SHARED] },
+      'ui-kit-stays-below',
+      'ui-kit/ knows nothing about the application.',
+      { path: `${WEB}/ui-kit/` },
+      { path: [`${APP}/`, SHARED, LIBS] },
     ),
     rule(
       'shared-modules-do-not-know-app',
-      'stores/, components/ and hooks/ serve the UI tree and never import from it.',
+      'stores/ and components/ serve the UI tree and never import from it.',
       { path: SHARED },
       { path: `${APP}/` },
     ),
     rule(
-      'views-do-not-call-api-stores-or-tasks',
-      'A View renders data prepared by its Presenter (section 2).',
-      { path: `${WEB}/.+\\.tsx$` },
-      { path: [`${WEB}/api/`, '\\.store\\.ts$', '/logic/tasks/'] },
+      'views-do-not-call-libs-stores-or-tasks',
+      'A View renders data prepared by its Presenter; it may only read route paths (sections 2, 4).',
+      { path: `${WEB}/.+\\.tsx$`, pathNot: `${WEB}/ui-kit/` },
+      { path: [LIBS, '\\.store\\.ts$', '/logic/tasks/'], pathNot: `${WEB}/libs/navigation/` },
     ),
     rule(
       'presenters-do-not-render',
-      'logic/ and hooks/ prepare data; they do not import components.',
-      { path: ['/logic/', `${WEB}/hooks/`] },
+      'logic/ and libs/ prepare data; they do not import components.',
+      { path: ['/logic/', LIBS] },
       { path: `${WEB}/(app|components)/.+\\.tsx$` },
     ),
     rule(
@@ -65,16 +68,17 @@ module.exports = {
       {
         path: [
           '(^|/)node_modules/(react|react-dom|react-router)/',
-          `${WEB}/(ui-kit|hooks)/`,
+          `${WEB}/ui-kit/`,
           '/logic/use-[^/]+\\.ts$',
+          '/libs/[^/]+/(adapters/)?use-[^/]+\\.ts$',
         ],
       },
     ),
     rule(
       'stores-stay-thin',
-      'Stores hold data only: no API calls, Tasks, Presenters or Views (section 4).',
+      'Stores hold data only: no libs, Tasks, Presenters or Views (section 5).',
       { path: '\\.store\\.ts$' },
-      { path: [`${WEB}/(api|hooks|components)/`, '/logic/', '\\.tsx$'] },
+      { path: [`${WEB}/components/`, LIBS, '/logic/', '\\.tsx$'] },
     ),
     rule(
       'logic-is-private',
@@ -84,16 +88,17 @@ module.exports = {
     ),
     rule(
       'app-subtrees-are-independent',
-      'Children of app/ do not import each other; shared code lives in src/ (sections 6, 8).',
+      'Children of app/ do not import each other; shared code lives in src/ (sections 7, 9).',
       { path: `${APP}/([^/]+)/` },
       { path: `${APP}/[^/]+/`, pathNot: `${APP}/$1/` },
     ),
     rule(
       'main-page-subtrees-are-independent',
-      'The header and pages of main-page share only main-page/stores and main-page/components.',
+      'The header and pages of main-page share only its stores/, components/ and libs/.',
       { path: `${APP}/main-page/([^/]+)/` },
-      { path: `${APP}/main-page/[^/]+/`, pathNot: `${APP}/main-page/($1|stores|components)/` },
+      { path: `${APP}/main-page/[^/]+/`, pathNot: `${APP}/main-page/($1|stores|components|libs)/` },
     ),
+    ...libsRules({ WEB, rule }),
   ],
   options: {
     doNotFollow: { path: 'node_modules' },
