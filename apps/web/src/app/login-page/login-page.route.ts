@@ -1,11 +1,10 @@
-import { createElement } from 'react';
 import type { RouteObject } from 'react-router';
 
-import { SessionGate } from '~/components/session-gate/session-gate';
-
+import { requireGuest } from './logic/middleware/require-guest';
 import { LoginPage } from './login-page';
 
 export const loginPageRoute: RouteObject = {
-  element: createElement(SessionGate, { access: 'guest' }),
-  children: [{ path: 'login', Component: LoginPage }],
+  path: 'login',
+  middleware: [requireGuest],
+  Component: LoginPage,
 };
