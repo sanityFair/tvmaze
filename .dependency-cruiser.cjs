@@ -101,9 +101,9 @@ module.exports = {
     ),
     rule(
       'main-page-subtrees-are-independent',
-      'The header and pages of main-page share only its stores/, components/ and libs/.',
+      'The header and pages of main-page share only its stores/ and components/.',
       { path: `${APP}/main-page/([^/]+)/` },
-      { path: `${APP}/main-page/[^/]+/`, pathNot: `${APP}/main-page/($1|stores|components|libs)/` },
+      { path: `${APP}/main-page/[^/]+/`, pathNot: `${APP}/main-page/($1|stores|components)/` },
     ),
     ...libsRules({ WEB, rule }),
     ...routesRules({ WEB, rule }),

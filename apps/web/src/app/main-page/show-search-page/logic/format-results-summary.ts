@@ -1,4 +1,4 @@
-import { formatCount } from '~/app/main-page/libs/plural';
+import { formatCount } from '~/libs/plural';
 
 const pluralizeShows = (count: number) => formatCount(count, { one: 'show', other: 'shows' });
 

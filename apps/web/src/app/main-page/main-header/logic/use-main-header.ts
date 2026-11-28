@@ -1,4 +1,4 @@
-import { formatCount } from '~/app/main-page/libs/plural';
+import { formatCount } from '~/libs/plural';
 import { selectSessionStatus, useSessionStore } from '~/stores/session.store';
 
 import { selectFavoritesCount, useFavoritesStore } from '../../stores/favorites.store';

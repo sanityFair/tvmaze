@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import { getScrollBehavior, useViewportWidth } from '../libs/viewport';
+import { getScrollBehavior, useViewportWidth } from '~/libs/viewport';
 
 const SCROLL_RATIO = 0.8;
 

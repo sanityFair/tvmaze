@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router';
 
-import { formatCount } from '~/app/main-page/libs/plural';
 import type { MainPageOutlet } from '~/app/main-page/main-page.outlet';
 import {
   type FavoritesStatus,
@@ -9,6 +8,7 @@ import {
   selectFavoritesStatus,
   useFavoritesStore,
 } from '~/app/main-page/stores/favorites.store';
+import { formatCount } from '~/libs/plural';
 
 import { collectDecades, getDecade } from './decades';
 import { useRetainedShows } from './use-retained-shows';
