@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useOutletContext } from 'react-router';
 
+import { formatCount } from '~/app/main-page/libs/plural';
 import type { MainPageOutlet } from '~/app/main-page/main-page.outlet';
 import {
   type FavoritesStatus,
@@ -19,8 +20,6 @@ const getFavoritePageStatus = (loadStatus: FavoritesStatus, count: number): Favo
   if (loadStatus !== 'ready') return 'loading';
   return count === 0 ? 'empty' : 'list';
 };
-
-const pluralRules = new Intl.PluralRules('en-US');
 
 export const useFavoritePage = () => {
   const { onBack, onRetry, onSignIn } = useOutletContext<MainPageOutlet>();
@@ -48,7 +47,7 @@ export const useFavoritePage = () => {
 
   return {
     status: getFavoritePageStatus(loadStatus, shows.length),
-    countLabel: `${count} ${pluralRules.select(count) === 'one' ? 'tape' : 'tapes'}`,
+    countLabel: formatCount(count, { one: 'tape', other: 'tapes' }),
     decades,
     selectedDecade: decade,
     onDecadeChange: setDecade,

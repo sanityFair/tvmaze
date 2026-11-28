@@ -1,7 +1,6 @@
-const pluralRules = new Intl.PluralRules('en-US');
+import { formatCount } from '~/app/main-page/libs/plural';
 
-const pluralizeShows = (count: number) =>
-  `${count} ${pluralRules.select(count) === 'one' ? 'show' : 'shows'}`;
+const pluralizeShows = (count: number) => formatCount(count, { one: 'show', other: 'shows' });
 
 export const formatResultsSummary = (
   filteredCount: number,
