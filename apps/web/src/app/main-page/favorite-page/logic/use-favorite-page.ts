@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
+import { useOutletContext } from 'react-router';
 
+import type { MainPageOutlet } from '~/app/main-page/main-page.outlet';
 import {
   type FavoritesStatus,
   selectFavoriteShows,
@@ -21,6 +23,7 @@ const getFavoritePageStatus = (loadStatus: FavoritesStatus, count: number): Favo
 const pluralRules = new Intl.PluralRules('en-US');
 
 export const useFavoritePage = () => {
+  const { onBack, onRetry, onSignIn } = useOutletContext<MainPageOutlet>();
   const favoriteShows = useFavoritesStore(selectFavoriteShows);
   const loadStatus = useFavoritesStore(selectFavoritesStatus);
   const shows = useRetainedShows(favoriteShows);
@@ -53,5 +56,8 @@ export const useFavoritePage = () => {
     removedShowIds,
     selectedShow,
     onSelectShow: setSelectedShowId,
+    onBack,
+    onRetry,
+    onSignIn,
   };
 };

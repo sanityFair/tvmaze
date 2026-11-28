@@ -1,4 +1,7 @@
 import type { ShowsPage } from '@tvmaze/contracts';
+import { useOutletContext } from 'react-router';
+
+import type { MainPageOutlet } from '~/app/main-page/main-page.outlet';
 
 import { describeSearchFailure } from './describe-search-failure';
 import { formatResultsSummary } from './format-results-summary';
@@ -17,6 +20,7 @@ const describeResults = (results: ShowsPage) => ({
 });
 
 export const useShowSearchPage = () => {
+  const { onSignIn } = useOutletContext<MainPageOutlet>();
   const search = useSearchCriteria();
   const { results, isLoading, failure } = useSearchResults(search.criteria);
 
@@ -49,5 +53,7 @@ export const useShowSearchPage = () => {
     page: view.page,
     totalPages: view.totalPages,
     onPageChange: search.setPage,
+
+    onSignIn,
   };
 };
