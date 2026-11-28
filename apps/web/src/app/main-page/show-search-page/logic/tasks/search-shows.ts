@@ -1,6 +1,6 @@
-import type { ShowsPage } from '@tvmaze/contracts';
+import type { ShowsPage, ShowsPageQuery } from '@tvmaze/contracts';
 
-import { fetchShowsPage, toApiFailure } from '~/libs/api';
+import { apiRequest, toApiFailure } from '~/libs/api';
 
 const PAGE_SIZE = 3;
 
@@ -37,10 +37,8 @@ export const searchShows = async (
   signal: AbortSignal,
 ): Promise<SearchShowsResult> => {
   try {
-    const results = await fetchShowsPage(
-      { q, genre: genre ?? undefined, page, pageSize: PAGE_SIZE },
-      signal,
-    );
+    const query: ShowsPageQuery = { q, genre: genre ?? undefined, page, pageSize: PAGE_SIZE };
+    const results = await apiRequest<ShowsPage>('/shows', { query, signal });
     return signal.aborted ? { status: 'cancelled' } : { status: 'loaded', results };
   } catch (reason) {
     return signal.aborted

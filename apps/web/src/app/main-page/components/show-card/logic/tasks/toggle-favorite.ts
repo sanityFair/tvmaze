@@ -1,7 +1,7 @@
 import type { Show } from '@tvmaze/contracts';
 
 import { useFavoritesStore } from '~/app/main-page/stores/favorites.store';
-import { addFavorite, removeFavorite, toApiFailure } from '~/libs/api';
+import { apiRequest, toApiFailure } from '~/libs/api';
 import { useSessionStore } from '~/stores/session.store';
 
 export type FavoriteChange = 'added' | 'removed';
@@ -34,8 +34,8 @@ export const toggleFavorite = async ({ show }: { show: Show }): Promise<ToggleFa
   markFavorite(show, !wasFavorite);
 
   try {
-    if (wasFavorite) await removeFavorite({ showId: show.id });
-    else await addFavorite({ showId: show.id });
+    if (wasFavorite) await apiRequest<void>(`/favorites/${show.id}`, { method: 'DELETE' });
+    else await apiRequest<Show>(`/favorites/${show.id}`, { method: 'PUT' });
     return wasFavorite ? 'removed' : 'added';
   } catch (reason) {
     markFavorite(show, wasFavorite);

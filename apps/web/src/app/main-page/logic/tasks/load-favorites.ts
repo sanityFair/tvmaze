@@ -1,4 +1,6 @@
-import { fetchFavorites } from '~/libs/api';
+import type { Show } from '@tvmaze/contracts';
+
+import { apiRequest } from '~/libs/api';
 import { useSessionStore } from '~/stores/session.store';
 
 import { useFavoritesStore } from '../../stores/favorites.store';
@@ -13,7 +15,7 @@ export const loadFavorites = async (): Promise<void> => {
   favorites.setStatus({ status: 'loading' });
 
   try {
-    const shows = await fetchFavorites();
+    const shows = await apiRequest<Show[]>('/favorites');
     const isSameUser = getUserEmail() === requestedFor;
     if (!isSameUser) return;
 
