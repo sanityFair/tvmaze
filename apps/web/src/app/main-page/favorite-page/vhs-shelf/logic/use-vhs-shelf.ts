@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-const SCROLL_RATIO = 0.8;
+import { getScrollBehavior, useViewportWidth } from '../libs/viewport';
 
-const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SCROLL_RATIO = 0.8;
 
 export const useVhsShelf = (itemCount: number) => {
   const shelfRef = useRef<HTMLUListElement>(null);
   const [canScrollPrevious, setCanScrollPrevious] = useState(false);
   const [canScrollNext, setCanScrollNext] = useState(false);
+  const viewportWidth = useViewportWidth();
 
   const updateScrollState = useCallback(() => {
     const shelf = shelfRef.current;
@@ -18,16 +19,14 @@ export const useVhsShelf = (itemCount: number) => {
 
   useEffect(() => {
     updateScrollState();
-    window.addEventListener('resize', updateScrollState);
-    return () => window.removeEventListener('resize', updateScrollState);
-  }, [updateScrollState, itemCount]);
+  }, [updateScrollState, itemCount, viewportWidth]);
 
   const scrollBy = (direction: 1 | -1) => {
     const shelf = shelfRef.current;
     if (!shelf) return;
     shelf.scrollBy({
       left: direction * shelf.clientWidth * SCROLL_RATIO,
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      behavior: getScrollBehavior(),
     });
   };
 
