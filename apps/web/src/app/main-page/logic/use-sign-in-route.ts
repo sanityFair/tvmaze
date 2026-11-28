@@ -1,12 +1,10 @@
 import { useLocation, useNavigate } from 'react-router';
 
-import { LOGIN_PATH, type LoginRouteState } from '~/libs/navigation';
-
 export const useSignInRoute = () => {
   const navigate = useNavigate();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
 
   return () => {
-    navigate(LOGIN_PATH, { state: { from: pathname } satisfies LoginRouteState });
+    navigate(`/login?from=${encodeURIComponent(pathname + search)}`);
   };
 };

@@ -1,17 +1,15 @@
 import { useLocation, useNavigate } from 'react-router';
 
-import { FAVORITES_PATH, HOME_PATH } from '~/libs/navigation';
-
 type FavoritesRouteState = { openedInApp?: boolean } | null;
 
 export const useFavoritesRoute = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const isOpen = location.pathname === FAVORITES_PATH;
+  const isOpen = location.pathname === '/favorites';
 
   const open = () => {
     if (isOpen) return;
-    navigate(FAVORITES_PATH, { state: { openedInApp: true } });
+    navigate('/favorites', { state: { openedInApp: true } });
   };
 
   const close = () => {
@@ -23,7 +21,7 @@ export const useFavoritesRoute = () => {
       return;
     }
 
-    navigate(HOME_PATH, { replace: true });
+    navigate('/', { replace: true });
   };
 
   return { isOpen, open, close };

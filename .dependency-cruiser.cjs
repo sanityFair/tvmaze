@@ -51,9 +51,9 @@ module.exports = {
     ),
     rule(
       'views-do-not-call-libs-stores-or-tasks',
-      'A View renders data prepared by its Presenter; it may only read route paths (sections 2, 4).',
+      'A View renders data prepared by its Presenter (sections 2, 4).',
       { path: `${WEB}/.+\\.tsx$`, pathNot: `${WEB}/ui-kit/` },
-      { path: [LIBS, '\\.store\\.ts$', '/logic/tasks/'], pathNot: `${WEB}/libs/navigation/` },
+      { path: [LIBS, '\\.store\\.ts$', '/logic/tasks/'] },
     ),
     rule(
       'presenters-do-not-render',

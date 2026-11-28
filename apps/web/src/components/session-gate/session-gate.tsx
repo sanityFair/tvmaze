@@ -18,6 +18,6 @@ export const SessionGate = ({ access }: SessionGateProps) => {
       </div>
     );
   }
-  if (gate.kind === 'redirect') return <Navigate to={gate.to} state={gate.state} replace />;
+  if (gate.kind === 'redirect') return <Navigate to={gate.to} replace />;
   return <Outlet />;
 };

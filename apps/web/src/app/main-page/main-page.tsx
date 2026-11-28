@@ -1,7 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router';
 
 import { SessionGate } from '~/components/session-gate/session-gate';
-import { FAVORITES_PATH, HOME_PATH } from '~/libs/navigation';
 
 import { FavoritePage } from './favorite-page/favorite-page';
 import { useMainPage } from './logic/use-main-page';
@@ -22,7 +21,7 @@ export const MainPage = () => {
         <Route index element={<ShowSearchPage onSignIn={page.onSignIn} />} />
         <Route element={<SessionGate access="user" />}>
           <Route
-            path={FAVORITES_PATH}
+            path="favorites"
             element={
               <FavoritePage
                 onBack={page.onCloseFavorites}
@@ -32,7 +31,7 @@ export const MainPage = () => {
             }
           />
         </Route>
-        <Route path="*" element={<Navigate to={HOME_PATH} replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </>
   );

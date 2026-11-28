@@ -1,8 +1,6 @@
 import { type ChangeEvent, type FormEvent, useState } from 'react';
 import { useNavigate } from 'react-router';
 
-import { HOME_PATH } from '~/libs/navigation';
-
 import { logIn } from './tasks/log-in';
 
 type LoginStatus = 'idle' | 'submitting' | 'invalid-email' | 'failed';
@@ -36,6 +34,6 @@ export const useLoginPage = () => {
       if (status !== 'submitting') setStatus('idle');
     },
     onSubmit: handleSubmit,
-    onContinueAsGuest: () => navigate(HOME_PATH),
+    onContinueAsGuest: () => navigate('/'),
   };
 };
