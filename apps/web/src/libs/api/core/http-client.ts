@@ -11,13 +11,10 @@ type RequestOptions = {
   signal?: AbortSignal;
 };
 
-let unauthorizedListener: (() => void) | null = null;
+let handleUnauthorized = () => {};
 
-export const onUnauthorized = (listener: () => void): (() => void) => {
-  unauthorizedListener = listener;
-  return () => {
-    if (unauthorizedListener === listener) unauthorizedListener = null;
-  };
+export const setUnauthorizedHandler = (handler: () => void): void => {
+  handleUnauthorized = handler;
 };
 
 export class HttpError extends Error {
@@ -65,7 +62,7 @@ export const apiRequest = async <T>(path: string, options: RequestOptions = {}):
   });
 
   if (!response.ok) {
-    if (response.status === 401) unauthorizedListener?.();
+    if (response.status === 401) handleUnauthorized();
     throw new HttpError(response.status, await readErrorMessage(response));
   }
 
