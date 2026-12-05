@@ -3,23 +3,18 @@ import { useOutletContext } from 'react-router';
 
 import type { MainPageOutlet } from '~/app/main-page/main-page.outlet';
 import {
-  type FavoritesStatus,
   selectFavoriteShows,
   selectFavoritesStatus,
   useFavoritesStore,
 } from '~/app/main-page/stores/favorites.store';
 import { formatCount } from '~/libs/plural';
 
-import { collectDecades, getDecade } from './decades';
 import { useRetainedShows } from './use-retained-shows';
-
-export type FavoritePageStatus = 'loading' | 'error' | 'empty' | 'list';
-
-const getFavoritePageStatus = (loadStatus: FavoritesStatus, count: number): FavoritePageStatus => {
-  if (loadStatus === 'error') return 'error';
-  if (loadStatus !== 'ready') return 'loading';
-  return count === 0 ? 'empty' : 'list';
-};
+import { collectDecades } from './utils/collect-decades';
+import { collectRemovedShowIds } from './utils/collect-removed-show-ids';
+import { filterShowsByDecade } from './utils/filter-shows-by-decade';
+import { findSelectedShow } from './utils/find-selected-show';
+import { getFavoritePageStatus } from './utils/get-favorite-page-status';
 
 export const useFavoritePage = () => {
   const { onBack, onRetry, onSignIn } = useOutletContext<MainPageOutlet>();
@@ -29,19 +24,15 @@ export const useFavoritePage = () => {
   const [requestedDecade, setDecade] = useState<string | null>(null);
   const [requestedShowId, setSelectedShowId] = useState<number | null>(null);
 
-  const removedShowIds = useMemo(() => {
-    const favoriteIds = new Set(favoriteShows.map(({ id }) => id));
-    return new Set(shows.filter(({ id }) => !favoriteIds.has(id)).map(({ id }) => id));
-  }, [shows, favoriteShows]);
+  const removedShowIds = useMemo(
+    () => collectRemovedShowIds(shows, favoriteShows),
+    [shows, favoriteShows],
+  );
   const decades = useMemo(() => collectDecades(shows), [shows]);
   const isDecadeAvailable = requestedDecade !== null && decades.includes(requestedDecade);
   const decade = isDecadeAvailable ? requestedDecade : null;
-  const visibleShows = useMemo(
-    () => (decade ? shows.filter((show) => getDecade(show) === decade) : shows),
-    [shows, decade],
-  );
-  const selectedShow =
-    visibleShows.find((show) => show.id === requestedShowId) ?? visibleShows[0] ?? null;
+  const visibleShows = useMemo(() => filterShowsByDecade(shows, decade), [shows, decade]);
+  const selectedShow = findSelectedShow(visibleShows, requestedShowId);
 
   const count = favoriteShows.length;
 

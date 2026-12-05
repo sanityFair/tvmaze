@@ -1,4 +1,4 @@
-import type { SearchFailure } from './tasks/search-shows';
+import type { SearchFailure } from '../tasks/search-shows';
 
 export const describeSearchFailure = (failure: SearchFailure): string => {
   switch (failure.reason) {

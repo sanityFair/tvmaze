@@ -1,23 +1,12 @@
-import type { ShowsPage } from '@tvmaze/contracts';
 import { useOutletContext } from 'react-router';
 
 import type { MainPageOutlet } from '~/app/main-page/main-page.outlet';
 
-import { describeSearchFailure } from './describe-search-failure';
-import { formatResultsSummary } from './format-results-summary';
-import { getSearchStatus } from './get-search-status';
 import { useSearchCriteria } from './use-search-criteria';
 import { useSearchResults } from './use-search-results';
-
-const NO_RESULTS = { shows: [], summary: '', genres: [], page: 1, totalPages: 1 };
-
-const describeResults = (results: ShowsPage) => ({
-  shows: results.items,
-  summary: formatResultsSummary(results.total, results.totalUnfiltered, results.genre),
-  genres: results.genres,
-  page: results.page,
-  totalPages: results.totalPages,
-});
+import { describeResults } from './utils/describe-results';
+import { describeSearchFailure } from './utils/describe-search-failure';
+import { getSearchStatus } from './utils/get-search-status';
 
 export const useShowSearchPage = () => {
   const { onSignIn } = useOutletContext<MainPageOutlet>();
@@ -26,7 +15,7 @@ export const useShowSearchPage = () => {
 
   const status = getSearchStatus(search.criteria.q, results, failure);
   const hasResults = status === 'results' && results !== null;
-  const view = hasResults ? describeResults(results) : NO_RESULTS;
+  const view = describeResults(hasResults ? results : null);
 
   const errorMessage = failure ? describeSearchFailure(failure) : null;
   const isShowingPreviousResults = status === 'results' || status === 'empty';

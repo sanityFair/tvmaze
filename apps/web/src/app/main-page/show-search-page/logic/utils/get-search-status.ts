@@ -1,6 +1,6 @@
 import type { ShowsPage } from '@tvmaze/contracts';
 
-import type { SearchFailure } from './tasks/search-shows';
+import type { SearchFailure } from '../tasks/search-shows';
 
 export type SearchStatus = 'idle' | 'loading' | 'error' | 'empty' | 'results';
 

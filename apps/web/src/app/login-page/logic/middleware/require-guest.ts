@@ -2,8 +2,7 @@ import { type MiddlewareFunction, redirect } from 'react-router';
 
 import { useSessionStore } from '~/stores/session.store';
 
-const toReturnPath = (from: string | null) =>
-  from?.startsWith('/') && !from.startsWith('//') ? from : '/';
+import { toReturnPath } from '../utils/to-return-path';
 
 export const requireGuest: MiddlewareFunction = ({ request }) => {
   if (useSessionStore.getState().status !== 'authenticated') return;

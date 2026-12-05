@@ -1,11 +1,7 @@
 import type { Show } from '@tvmaze/contracts';
 import { useState } from 'react';
 
-const mergeRetained = (retained: Show[], current: Show[]): Show[] => {
-  const known = new Set(retained.map(({ id }) => id));
-  const added = current.filter(({ id }) => !known.has(id));
-  return added.length > 0 ? [...added, ...retained] : retained;
-};
+import { mergeRetainedShows } from './utils/merge-retained-shows';
 
 export const useRetainedShows = (shows: Show[]) => {
   const [retained, setRetained] = useState(shows);
@@ -13,7 +9,7 @@ export const useRetainedShows = (shows: Show[]) => {
 
   if (shows !== previousShows) {
     setPreviousShows(shows);
-    setRetained(mergeRetained(retained, shows));
+    setRetained(mergeRetainedShows(retained, shows));
   }
 
   return retained;

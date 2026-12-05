@@ -77,25 +77,25 @@ module.exports = {
     ),
     rule(
       'stores-stay-thin',
-      'Stores hold data only: no libs, Tasks, Presenters or Views (section 5).',
+      'Stores hold data only: no libs, Tasks, Presenters or Views (section 6).',
       { path: '\\.store\\.ts$' },
       { path: [`${WEB}/components/`, LIBS, '/logic/', '\\.tsx$'] },
     ),
     rule(
       'logic-is-private',
       "A component's logic/ is imported only by that component's own View, Presenter and Tasks.",
-      { path: `${WEB}/(.+)/[^/]+$`, pathNot: '/logic/middleware/' },
+      { path: `${WEB}/(.+?)(/logic/.+|/[^/]+)$`, pathNot: '/logic/middleware/' },
       { path: `${WEB}/.+/logic/`, pathNot: `${WEB}/$1/` },
     ),
     rule(
       'middleware-uses-own-logic',
-      "Route middleware imports only its own component's logic/ (section 7).",
+      "Route middleware imports only its own component's logic/ (section 8).",
       { path: `${WEB}/(.+)/logic/middleware/` },
       { path: `${WEB}/.+/logic/`, pathNot: `${WEB}/$1/logic/` },
     ),
     rule(
       'app-subtrees-are-independent',
-      'Children of app/ do not import each other; shared code lives in src/ (section 6).',
+      'Children of app/ do not import each other; shared code lives in src/ (section 7).',
       { path: `${APP}/([^/]+)/` },
       { path: `${APP}/[^/]+/`, pathNot: `${APP}/$1/` },
     ),
@@ -107,6 +107,7 @@ module.exports = {
     ),
     ...libsRules({ WEB, rule }),
     ...routesRules({ WEB, rule }),
+    ...require('./.dependency-cruiser.utils.cjs')({ WEB, rule }),
   ],
   options: {
     doNotFollow: { path: 'node_modules' },

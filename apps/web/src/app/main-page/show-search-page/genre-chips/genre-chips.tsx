@@ -1,9 +1,6 @@
 import { ToggleGroup, ToggleGroupItem } from '~/ui-kit/toggle-group';
 
-const ALL = '__all__';
-
-const toSelection = (value: string | undefined): string | null =>
-  value === undefined || value === ALL ? null : value;
+import { ALL, toSelection } from './logic/utils/to-selection';
 
 const CHIP_CLASS =
   'h-8 rounded-full border-white/10 px-3.5 text-[0.8rem] text-muted-foreground transition-colors hover:border-white/25 hover:bg-transparent hover:text-foreground aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background';

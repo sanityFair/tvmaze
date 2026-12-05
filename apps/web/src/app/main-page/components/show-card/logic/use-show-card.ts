@@ -5,15 +5,7 @@ import { useFeatureFlag } from '~/libs/feature-flags';
 
 import { notifyFavoriteChange } from './notify-favorite-change';
 import { toggleFavorite } from './tasks/toggle-favorite';
-
-const getYears = ({ premiered, ended }: Show): string | null => {
-  const start = premiered?.slice(0, 4);
-  const end = ended?.slice(0, 4);
-
-  if (!start) return null;
-  if (!end) return `${start}–present`;
-  return start === end ? start : `${start}–${end}`;
-};
+import { getYears } from './utils/get-years';
 
 export const useShowCard = (show: Show, onSignIn: () => void) => {
   const isFavorite = useFavoritesStore(selectIsFavorite(show.id));

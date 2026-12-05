@@ -1,4 +1,4 @@
-import { getPageItems } from './get-page-items';
+import { getPageItems } from './utils/get-page-items';
 
 export type ResultsPaginationProps = {
   page: number;
