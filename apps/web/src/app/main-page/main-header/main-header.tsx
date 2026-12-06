@@ -1,4 +1,4 @@
-import { HeartIcon, SignInIcon } from '@phosphor-icons/react';
+import { ChartLineUpIcon, HeartIcon, SignInIcon } from '@phosphor-icons/react';
 import type { ClickTarget } from '@tvmaze/contracts';
 
 import { Button } from '~/ui-kit/button';
@@ -22,9 +22,22 @@ export const MainHeader = ({
 
   return (
     <header className="flex min-h-18 items-center justify-between gap-4 px-4 pt-8 pb-2 sm:px-8 sm:pt-10">
-      <h1 className="w-fit animate-rgb-drift font-heading text-2xl font-bold tracking-wide text-white rgb-split hover:animate-rgb-glitch hover:rgb-split-strong motion-reduce:animate-none">
-        TVMaze
-      </h1>
+      <div className="flex items-center gap-2">
+        <h1 className="w-fit animate-rgb-drift font-heading text-2xl font-bold tracking-wide text-white rgb-split hover:animate-rgb-glitch hover:rgb-split-strong motion-reduce:animate-none">
+          TVMaze
+        </h1>
+        <Button
+          variant="ghost"
+          size="icon"
+          aria-label="Analytics"
+          title="Analytics"
+          onClick={header.onOpenAnalytics}
+          data-track={'header-analytics' satisfies ClickTarget}
+          className="rounded-full text-muted-foreground hover:text-foreground"
+        >
+          <ChartLineUpIcon aria-hidden />
+        </Button>
+      </div>
       {header.sessionStatus === 'anonymous' && (
         <Button
           variant="ghost"
