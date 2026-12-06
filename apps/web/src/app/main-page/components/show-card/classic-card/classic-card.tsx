@@ -1,4 +1,5 @@
 import { HeartIcon, StarIcon, TelevisionSimpleIcon } from '@phosphor-icons/react';
+import type { ClickTarget } from '@tvmaze/contracts';
 
 import { Badge } from '~/ui-kit/badge';
 import { Toggle } from '~/ui-kit/toggle';
@@ -34,6 +35,8 @@ export const ClassicCard = ({ card }: ClassicCardProps) => (
             href={card.url}
             target="_blank"
             rel="noreferrer"
+            data-track={'card-open-tvmaze' satisfies ClickTarget}
+            data-track-value={card.title}
             className="rounded-sm outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:ring-3 focus-visible:ring-ring/50"
           >
             {card.title}
@@ -51,6 +54,8 @@ export const ClassicCard = ({ card }: ClassicCardProps) => (
           <Toggle
             size="sm"
             aria-label={card.favoriteLabel}
+            data-track={'card-favorite' satisfies ClickTarget}
+            data-track-value={card.title}
             pressed={card.isFavorite}
             onPressedChange={card.onToggleFavorite}
             className="relative z-10 -my-1 text-muted-foreground hover:bg-white/5 hover:text-foreground aria-pressed:bg-transparent aria-pressed:text-destructive"

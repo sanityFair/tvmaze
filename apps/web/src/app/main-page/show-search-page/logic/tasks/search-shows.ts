@@ -1,5 +1,6 @@
 import type { ShowsPage, ShowsPageQuery } from '@tvmaze/contracts';
 
+import { track } from '~/libs/analytics';
 import { apiRequest, toApiFailure } from '~/libs/api';
 
 const PAGE_SIZE = 3;
@@ -39,10 +40,15 @@ export const searchShows = async (
   try {
     const query: ShowsPageQuery = { q, genre: genre ?? undefined, page, pageSize: PAGE_SIZE };
     const results = await apiRequest<ShowsPage>('/shows', { query, signal });
-    return signal.aborted ? { status: 'cancelled' } : { status: 'loaded', results };
+    if (signal.aborted) return { status: 'cancelled' };
+
+    track({ name: 'search.performed', props: { query: q, genre, page, total: results.total } });
+    return { status: 'loaded', results };
   } catch (reason) {
-    return signal.aborted
-      ? { status: 'cancelled' }
-      : { status: 'failed', failure: toFailure(reason) };
+    if (signal.aborted) return { status: 'cancelled' };
+
+    const failure = toFailure(reason);
+    track({ name: 'search.failed', props: { query: q, reason: failure.reason } });
+    return { status: 'failed', failure };
   }
 };

@@ -1,5 +1,5 @@
 import { ArrowLeftIcon, ArrowRightIcon } from '@phosphor-icons/react';
-import type { Show } from '@tvmaze/contracts';
+import type { ClickTarget, Show } from '@tvmaze/contracts';
 
 import { Button } from '~/ui-kit/button';
 
@@ -54,6 +54,8 @@ export const VhsShelf = ({
             variant="ghost"
             size="icon"
             aria-label="Scroll shelf left"
+            data-track={'shelf-scroll' satisfies ClickTarget}
+            data-track-value="previous"
             disabled={!shelf.canScrollPrevious}
             onClick={shelf.scrollPrevious}
           >
@@ -63,6 +65,8 @@ export const VhsShelf = ({
             variant="ghost"
             size="icon"
             aria-label="Scroll shelf right"
+            data-track={'shelf-scroll' satisfies ClickTarget}
+            data-track-value="next"
             disabled={!shelf.canScrollNext}
             onClick={shelf.scrollNext}
           >

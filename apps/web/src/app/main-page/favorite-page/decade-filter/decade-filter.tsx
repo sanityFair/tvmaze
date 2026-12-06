@@ -1,3 +1,5 @@
+import type { ClickTarget } from '@tvmaze/contracts';
+
 import { ToggleGroup, ToggleGroupItem } from '~/ui-kit/toggle-group';
 
 import { ALL, toSelection } from './logic/utils/to-selection';
@@ -19,11 +21,22 @@ export const DecadeFilter = ({ decades, value, onValueChange }: DecadeFilterProp
     onValueChange={([next]) => onValueChange(toSelection(next))}
     className="mx-auto w-fit max-w-full flex-wrap overflow-hidden rounded-md border border-white/60"
   >
-    <ToggleGroupItem value={ALL} className={ITEM_CLASS}>
+    <ToggleGroupItem
+      value={ALL}
+      className={ITEM_CLASS}
+      data-track={'decade-chip' satisfies ClickTarget}
+      data-track-value="All"
+    >
       All
     </ToggleGroupItem>
     {decades.map((decade) => (
-      <ToggleGroupItem key={decade} value={decade} className={ITEM_CLASS}>
+      <ToggleGroupItem
+        key={decade}
+        value={decade}
+        className={ITEM_CLASS}
+        data-track={'decade-chip' satisfies ClickTarget}
+        data-track-value={decade}
+      >
         {decade}
       </ToggleGroupItem>
     ))}

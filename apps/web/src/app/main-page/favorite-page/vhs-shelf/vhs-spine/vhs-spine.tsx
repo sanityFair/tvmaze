@@ -1,4 +1,4 @@
-import type { Show } from '@tvmaze/contracts';
+import type { ClickTarget, Show } from '@tvmaze/contracts';
 
 import { cn } from '~/ui-kit/utils';
 
@@ -19,6 +19,8 @@ export const VhsSpine = ({ show, index, isSelected, isRemoved, onSelect }: VhsSp
     <button
       type="button"
       aria-label={spine.label}
+      data-track={'shelf-tape' satisfies ClickTarget}
+      data-track-value={spine.title}
       aria-pressed={isSelected}
       onClick={onSelect}
       style={spine.style}

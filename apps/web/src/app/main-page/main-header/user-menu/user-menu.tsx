@@ -1,4 +1,5 @@
 import { SignOutIcon, UserCircleIcon } from '@phosphor-icons/react';
+import type { ClickTarget } from '@tvmaze/contracts';
 
 import { Button } from '~/ui-kit/button';
 
@@ -21,6 +22,7 @@ export const UserMenu = () => {
         variant="ghost"
         size="icon"
         aria-label="Log out"
+        data-track={'log-out' satisfies ClickTarget}
         title="Log out"
         disabled={menu.isLoggingOut}
         onClick={menu.onLogOut}

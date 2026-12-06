@@ -1,4 +1,5 @@
 import { SignInIcon } from '@phosphor-icons/react';
+import type { ClickTarget } from '@tvmaze/contracts';
 
 import { Button } from '~/ui-kit/button';
 import { Input } from '~/ui-kit/input';
@@ -57,7 +58,13 @@ export const LoginPage = () => {
           {login.isSubmitting ? <Spinner aria-hidden /> : <SignInIcon aria-hidden />}
           Sign in
         </Button>
-        <Button type="button" variant="ghost" onClick={login.onContinueAsGuest} className="h-10">
+        <Button
+          type="button"
+          variant="ghost"
+          onClick={login.onContinueAsGuest}
+          data-track={'continue-as-guest' satisfies ClickTarget}
+          className="h-10"
+        >
           Continue without signing in
         </Button>
       </form>

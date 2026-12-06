@@ -1,3 +1,5 @@
+import type { ClickTarget } from '@tvmaze/contracts';
+
 import { ToggleGroup, ToggleGroupItem } from '~/ui-kit/toggle-group';
 
 import { ALL, toSelection } from './logic/utils/to-selection';
@@ -19,11 +21,22 @@ export const GenreChips = ({ genres, selectedGenre, onGenreChange }: GenreChipsP
     onValueChange={([next]) => onGenreChange(toSelection(next))}
     className="w-full animate-fade flex-wrap"
   >
-    <ToggleGroupItem value={ALL} className={CHIP_CLASS}>
+    <ToggleGroupItem
+      value={ALL}
+      className={CHIP_CLASS}
+      data-track={'genre-chip' satisfies ClickTarget}
+      data-track-value="All"
+    >
       All genres
     </ToggleGroupItem>
     {genres.map((genre) => (
-      <ToggleGroupItem key={genre} value={genre} className={CHIP_CLASS}>
+      <ToggleGroupItem
+        key={genre}
+        value={genre}
+        className={CHIP_CLASS}
+        data-track={'genre-chip' satisfies ClickTarget}
+        data-track-value={genre}
+      >
         {genre}
       </ToggleGroupItem>
     ))}

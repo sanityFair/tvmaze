@@ -1,4 +1,5 @@
 import { HeartIcon, SignInIcon } from '@phosphor-icons/react';
+import type { ClickTarget } from '@tvmaze/contracts';
 
 import { Button } from '~/ui-kit/button';
 import { Toggle } from '~/ui-kit/toggle';
@@ -28,6 +29,7 @@ export const MainHeader = ({
         <Button
           variant="ghost"
           onClick={onSignIn}
+          data-track={'header-sign-in' satisfies ClickTarget}
           className="h-10 gap-2 rounded-full bg-white/5 px-4 hover:bg-white/10"
         >
           <SignInIcon aria-hidden />
@@ -39,6 +41,7 @@ export const MainHeader = ({
           <UserMenu />
           <Toggle
             aria-label={header.favoritesLabel}
+            data-track={'header-favorites' satisfies ClickTarget}
             pressed={isFavoritesOpen}
             onPressedChange={onFavoritesOpenChange}
             className="h-10 shrink-0 gap-2 rounded-full bg-white/5 px-4 text-sm tabular-nums hover:bg-white/10 aria-pressed:bg-white/15"

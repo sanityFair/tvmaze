@@ -1,3 +1,5 @@
+import type { ClickTarget } from '@tvmaze/contracts';
+
 import {
   Pagination,
   PaginationContent,
@@ -20,6 +22,7 @@ export const ResultsPagination = (props: ResultsPaginationProps) => {
           <PaginationPrevious
             text="Previous"
             aria-label="Previous page"
+            data-track={'pagination-previous' satisfies ClickTarget}
             disabled={!pagination.canGoPrevious}
             onClick={pagination.goToPrevious}
           />
@@ -35,6 +38,8 @@ export const ResultsPagination = (props: ResultsPaginationProps) => {
                 isActive={item.isActive}
                 disabled={pagination.isBusy}
                 aria-label={`Page ${item.page}`}
+                data-track={'pagination-page' satisfies ClickTarget}
+                data-track-value={item.page}
                 onClick={() => pagination.goToPage(item.page)}
                 className="tabular-nums"
               >
@@ -47,6 +52,7 @@ export const ResultsPagination = (props: ResultsPaginationProps) => {
           <PaginationNext
             text="Next"
             aria-label="Next page"
+            data-track={'pagination-next' satisfies ClickTarget}
             disabled={!pagination.canGoNext}
             onClick={pagination.goToNext}
           />

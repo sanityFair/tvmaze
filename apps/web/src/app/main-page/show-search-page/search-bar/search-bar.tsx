@@ -1,4 +1,5 @@
 import { MagnifyingGlassIcon, XIcon } from '@phosphor-icons/react';
+import type { ClickTarget } from '@tvmaze/contracts';
 
 import { Button } from '~/ui-kit/button';
 import { Input } from '~/ui-kit/input';
@@ -46,6 +47,7 @@ export const SearchBar = ({ query, isLoading, onQueryChange }: SearchBarProps) =
               variant="ghost"
               size="icon-sm"
               aria-label="Clear search"
+              data-track={'search-clear' satisfies ClickTarget}
               onClick={bar.onClear}
               className="rounded-lg text-muted-foreground hover:text-foreground"
             >
