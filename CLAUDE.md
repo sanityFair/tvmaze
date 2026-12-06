@@ -7,7 +7,7 @@
 Монорепозиторий на pnpm workspaces: поиск сериалов через [TVMaze API](https://www.tvmaze.com/api). Учебный проект буткемпа **Simple Architecture** — архитектура и разделение ответственности важнее фич; правила — в `.claude/rules/architecture.md`, стиль кода — в `.claude/rules/frontend.md`. Node 22.12+ или 20.19+.
 
 - `apps/web` (`@tvmaze/web`) — React 19 + Vite. Ходит только в свой бэкенд по относительным `/api`; в `dev` и `preview` Vite проксирует их на `API_URL` (по умолчанию `http://localhost:3000`).
-- `apps/api` (`@tvmaze/api`) — NestJS: поиск через TVMaze, вход по email без пароля, избранное, фича-флаги. Базы данных нет, всё состояние в памяти процесса — на Vercel при нескольких инстансах избранное и флаги могут расходиться.
+- `apps/api` (`@tvmaze/api`) — NestJS: поиск через TVMaze, вход по email без пароля, избранное, фича-флаги, аналитика. Базы данных нет, всё состояние в памяти процесса — на Vercel при нескольких инстансах избранное, флаги и события могут расходиться.
 - `packages/contracts` (`@tvmaze/contracts`) — только типы запросов и ответов, общие для web и api; сборки нет, импорт только через `import type`.
 
 ## Команды
@@ -53,9 +53,10 @@ pnpm deps:graph     # граф импортов web/app в deps-graph.mmd (Merma
 - `app/` — только дерево UI; у каждого владельца маршрута — `<name>.route.ts`:
   - `app.route.ts` — корень: `middleware` загружает флаги и сессию до первого рендера, пока идёт загрузка — `AppFallback`;
   - `login-page/` — `/login`, гостям;
+  - `analytics-page/` — `/analytics`, дашборд событий: пользователи и гости, таймлайн по сессиям, фильтр в URL (`?user=&category=`);
   - `main-page/` — шапка и страницы `/` (поиск) и `/favorites` (только с сессией). Обработчики страницам — через `<Outlet context>` (`main-page.outlet.ts`).
 - `stores/session.store.ts` — статус сессии и пользователь.
-- `libs/` — модули интеграции: `api` (бэкенд), `feature-flags` (снимок и SSE), `viewport`, `plural`.
+- `libs/` — модули интеграции: `api` (бэкенд), `analytics` (очередь событий, autocapture по `data-track`), `feature-flags` (снимок и SSE), `viewport`, `plural`.
 - `ui-kit/` — shadcn/ui: это алиас `ui` в `components.json`, `pnpm dlx shadcn add <component>` запускается из `apps/web`. Алиасы `utils`, `lib`, `hooks` тоже указывают сюда — `src/lib/` и `src/hooks/` не создаются.
 - `index.css` — Tailwind 4, токены темы, анимации и утилиты (`vhs-spine`, `vhs-vertical`).
 
@@ -68,6 +69,7 @@ pnpm deps:graph     # граф импортов web/app в deps-graph.mmd (Merma
 - `auth/` — `POST /login`, `POST /logout`, `GET /me`. Сессия — подписанная HttpOnly-cookie `tvmaze_session` без хранилища, фронтенд токен не видит.
 - `shows/` — `GET /api/shows`: валидация, фильтр по жанру, пагинация.
 - `favorites/` — `GET/PUT/DELETE /api/favorites`, только с сессией.
+- `analytics/` — `POST /api/analytics/events` (пачка до 50 событий, пользователь — по cookie, повторный `id` отбрасывается), `GET /api/analytics/overview`, `GET /api/analytics/users/:id/events`. Кольцевой буфер на 5000 событий. Новое событие = тип в `TrackedEvent` (contracts) + запись в `logic/event-schema.ts`.
 - `feature-flags/` — `GET /api/feature-flags`, SSE `/stream`; меняются из браузера: `/api/feature-flags/:name/set?value=…`, `/:name/reset`. Новый флаг = тип в `FeatureFlags` (contracts) + запись в `logic/flag-registry.ts`.
 
 ## UI-стек
