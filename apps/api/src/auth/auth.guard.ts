@@ -6,8 +6,7 @@ import {
 } from '@nestjs/common';
 import type { IncomingMessage } from 'node:http';
 
-import { readSessionToken } from '../libs/session-token/index.js';
-import { readSessionCookie } from './logic/session-cookie.js';
+import { readOptionalUser } from './logic/read-optional-user.js';
 
 export type AuthenticatedRequest = IncomingMessage & { userEmail?: string };
 
@@ -15,8 +14,7 @@ export type AuthenticatedRequest = IncomingMessage & { userEmail?: string };
 export class AuthGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
-    const token = readSessionCookie(request);
-    const email = token ? readSessionToken(token) : null;
+    const email = readOptionalUser(request);
     if (!email) throw new UnauthorizedException('Sign in to continue');
 
     request.userEmail = email;
