@@ -44,4 +44,13 @@ module.exports = ({ WEB, rule }) => [
     {},
     { path: '^apps/(web|api)/src/.+/libs/' },
   ),
+  rule(
+    'analytics-sources',
+    'Business events come from Tasks; useApp starts autocapture, the API lib knows nothing of analytics.',
+    {
+      path: `${WEB}/`,
+      pathNot: ['/logic/tasks/', `${WEB}/app/logic/use-app\\.ts$`, '/libs/analytics/'],
+    },
+    { path: '/libs/analytics/' },
+  ),
 ];

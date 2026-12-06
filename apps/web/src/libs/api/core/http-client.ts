@@ -11,10 +11,17 @@ type RequestOptions = {
   signal?: AbortSignal;
 };
 
+export type RequestFailure = { path: string; status: number | null };
+
 let handleUnauthorized = () => {};
+let handleRequestFailed = (_failure: RequestFailure) => {};
 
 export const setUnauthorizedHandler = (handler: () => void): void => {
   handleUnauthorized = handler;
+};
+
+export const setRequestFailedHandler = (handler: (failure: RequestFailure) => void): void => {
+  handleRequestFailed = handler;
 };
 
 export class HttpError extends Error {
@@ -59,10 +66,14 @@ export const apiRequest = async <T>(path: string, options: RequestOptions = {}):
     signal,
     headers,
     body: body === undefined ? undefined : JSON.stringify(body),
+  }).catch((reason: unknown) => {
+    if (!signal?.aborted) handleRequestFailed({ path, status: null });
+    throw reason;
   });
 
   if (!response.ok) {
     if (response.status === 401) handleUnauthorized();
+    else handleRequestFailed({ path, status: response.status });
     throw new HttpError(response.status, await readErrorMessage(response));
   }
 
