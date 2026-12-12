@@ -2,6 +2,8 @@ import { cn } from '~/ui-kit/utils';
 
 import tvStaticTexture from './tv-static-texture.webp';
 
+import styles from './backdrop-side.module.css';
+
 type BackdropSideProps = {
   side: 'left' | 'right';
 };
@@ -14,7 +16,8 @@ export const BackdropSide = ({ side }: BackdropSideProps) => (
         alt=""
         decoding="async"
         className={cn(
-          'absolute inset-0 size-full animate-drift object-cover opacity-60',
+          styles.texture,
+          'absolute inset-0 size-full object-cover opacity-60',
           side === 'left' ? 'object-[25%_50%]' : 'object-[75%_50%]',
         )}
       />

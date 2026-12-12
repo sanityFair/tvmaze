@@ -4,7 +4,7 @@ import { RouterProvider } from 'react-router';
 
 import { router } from './app/app.router';
 
-import './index.css';
+import './app/index.css';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

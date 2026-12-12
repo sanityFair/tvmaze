@@ -2,12 +2,12 @@ module.exports = ({ WEB, rule }) => [
   rule(
     'utils-are-pure',
     'Utility functions take arguments and return results: no React, stores, Tasks or UI (section 5).',
-    { path: '/logic/utils/' },
+    { path: `${WEB}/.+/utils/` },
     {
       path: [
         '(^|/)node_modules/(react|react-dom|react-router|zustand)/',
         '\\.store\\.ts$',
-        '/logic/tasks/',
+        '/tasks/',
         '/logic/use-[^/]+\\.ts$',
         '/libs/[^/]+/(adapters/)?use-[^/]+\\.ts$',
         `${WEB}/ui-kit/`,
@@ -16,9 +16,16 @@ module.exports = ({ WEB, rule }) => [
     },
   ),
   rule(
-    'utils-only-in-logic',
-    'The only utils directory is a component logic/utils/; shared helpers go to a libs module (section 5).',
+    'utils-have-an-owner',
+    'Keep local utils in logic/ and shared utils with the domain, feature or flow that owns them.',
     {},
-    { path: `${WEB}/.*utils`, pathNot: [`${WEB}/.+/logic/utils/`, `${WEB}/ui-kit/utils\\.ts$`] },
+    {
+      path: `${WEB}/(?:utils|.+/utils)(/|\\.ts$)`,
+      pathNot: [
+        `${WEB}/.+/logic/utils/`,
+        `${WEB}.*/(features|flows|modules)/[^/]+/utils/`,
+        `${WEB}/ui-kit/utils\\.ts$`,
+      ],
+    },
   ),
 ];

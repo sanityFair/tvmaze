@@ -7,7 +7,7 @@ module.exports = ({ WEB, rule }) => [
     'libs-do-not-know-app',
     'A libs module implements contracts of Presenters and Tasks; it never imports them (section 4).',
     { path: LIBS },
-    { path: [`${WEB}/(app|components|stores)/`, '\\.tsx$'], pathNot: LIBS },
+    { path: [`${WEB}/`, '\\.tsx$'], pathNot: LIBS },
   ),
   rule(
     'libs-core-is-framework-free',
@@ -49,7 +49,7 @@ module.exports = ({ WEB, rule }) => [
     'Business events come from Tasks; useApp starts autocapture, the API lib knows nothing of analytics.',
     {
       path: `${WEB}/`,
-      pathNot: ['/logic/tasks/', `${WEB}/app/logic/use-app\\.ts$`, '/libs/analytics/'],
+      pathNot: ['/tasks/', `${WEB}/app/logic/use-app\\.ts$`, '/libs/analytics/'],
     },
     { path: '/libs/analytics/' },
   ),

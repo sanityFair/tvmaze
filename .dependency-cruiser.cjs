@@ -3,7 +3,7 @@ const routesRules = require('./.dependency-cruiser.routes.cjs');
 
 const WEB = '^apps/web/src';
 const APP = `${WEB}/app`;
-const SHARED = `${WEB}/(stores|components)/`;
+const DOMAINS_AND_SHARED = `${WEB}/(stores|components|tasks|features|flows|modules|routes)/`;
 const LIBS = '/libs/';
 
 const rule = (name, comment, from, to) => ({ name, comment, severity: 'error', from, to });
@@ -42,30 +42,30 @@ module.exports = {
       'ui-kit-stays-below',
       'ui-kit/ knows nothing about the application.',
       { path: `${WEB}/ui-kit/` },
-      { path: [`${APP}/`, SHARED, LIBS] },
+      { path: `${WEB}/`, pathNot: `${WEB}/ui-kit/` },
     ),
     rule(
-      'shared-modules-do-not-know-app',
-      'stores/ and components/ serve the UI tree and never import from it.',
-      { path: SHARED },
+      'app-is-the-composition-root',
+      'Routes, domains and shared code do not import the application root.',
+      { path: DOMAINS_AND_SHARED },
       { path: `${APP}/` },
     ),
     rule(
       'views-do-not-call-libs-stores-or-tasks',
       'A View renders data prepared by its Presenter (sections 2, 4).',
       { path: `${WEB}/.+\\.tsx$`, pathNot: `${WEB}/ui-kit/` },
-      { path: [LIBS, '\\.store\\.ts$', '/logic/tasks/'] },
+      { path: [LIBS, '\\.store\\.ts$', '/tasks/'] },
     ),
     rule(
       'presenters-do-not-render',
       'logic/ and libs/ prepare data; they do not import components.',
-      { path: ['/logic/', LIBS] },
-      { path: `${WEB}/(app|components)/.+\\.tsx$` },
+      { path: ['/logic/', '/tasks/', LIBS] },
+      { path: `${WEB}/.+\\.tsx$`, pathNot: `${WEB}/ui-kit/` },
     ),
     rule(
       'tasks-do-not-depend-on-react',
       'Tasks are plain functions without React, hooks or UI (section 3).',
-      { path: '/logic/tasks/' },
+      { path: '/tasks/' },
       {
         path: [
           '(^|/)node_modules/(react|react-dom|react-router)/',
@@ -85,7 +85,7 @@ module.exports = {
       'logic-is-private',
       "A component's logic/ is imported only by that component's own View, Presenter and Tasks.",
       { path: `${WEB}/(.+?)(/logic/.+|/[^/]+)$`, pathNot: '/logic/middleware/' },
-      { path: `${WEB}/.+/logic/`, pathNot: `${WEB}/$1/` },
+      { path: `${WEB}/.+/logic/`, pathNot: `${WEB}/$1/logic/` },
     ),
     rule(
       'middleware-uses-own-logic',
@@ -99,12 +99,7 @@ module.exports = {
       { path: `${APP}/([^/]+)/` },
       { path: `${APP}/[^/]+/`, pathNot: `${APP}/$1/` },
     ),
-    rule(
-      'main-page-subtrees-are-independent',
-      'The header and pages of main-page share only its stores/ and components/.',
-      { path: `${APP}/main-page/([^/]+)/` },
-      { path: `${APP}/main-page/[^/]+/`, pathNot: `${APP}/main-page/($1|stores|components)/` },
-    ),
+    ...require('./.dependency-cruiser.features.cjs')({ WEB, rule }),
     ...libsRules({ WEB, rule }),
     ...routesRules({ WEB, rule }),
     ...require('./.dependency-cruiser.utils.cjs')({ WEB, rule }),

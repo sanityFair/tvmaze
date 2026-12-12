@@ -1,12 +1,12 @@
 module.exports = ({ WEB, rule }) => [
   rule(
     'route-modules-compose-only',
-    'A *.route.ts imports only its component, child pages, its middleware and react-router (section 8).',
+    'A *.route.ts imports only its component, child route modules, its middleware and react-router (section 8).',
     { path: `${WEB}/(.+)/[^/]+\\.route\\.ts$` },
     {
       pathNot: [
         `${WEB}/$1/[^/]+\\.tsx$`,
-        `${WEB}/$1/[^/]+/[^/]+\\.(tsx|route\\.ts)$`,
+        `${WEB}/(?:routes|.+/routes)/[^/]+/[^/]+\\.route\\.ts$`,
         `${WEB}/$1/logic/middleware/`,
         '(^|/)node_modules/react-router/',
       ],
@@ -17,6 +17,12 @@ module.exports = ({ WEB, rule }) => [
     'Only a parent route module or app.router.ts imports a *.route.ts (section 8).',
     { pathNot: ['\\.route\\.ts$', `${WEB}/app/app\\.router\\.ts$`] },
     { path: `${WEB}/.+\\.route\\.ts$` },
+  ),
+  rule(
+    'route-internals-are-private',
+    'Sibling routes share route definitions and outlet contracts. Screen internals belong to their route.',
+    { path: `(${WEB}/(?:routes|.+/routes)/[^/]+/)` },
+    { path: `${WEB}/(?:routes|.+/routes)/`, pathNot: ['$1', '\\.(route|outlet)\\.ts$'] },
   ),
   rule(
     'middleware-is-framework-free',

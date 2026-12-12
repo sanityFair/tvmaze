@@ -22,7 +22,7 @@ pnpm preview        # раздать собранный web
 pnpm check          # typecheck + lint + lint:deps + format:check — перед каждым коммитом
 pnpm lint:fix       # oxlint --fix
 pnpm format         # oxfmt с записью
-pnpm deps:graph     # граф импортов web/app в deps-graph.mmd (Mermaid)
+pnpm deps:graph     # граф импортов app и доменных модулей web в deps-graph.mmd (Mermaid)
 ```
 
 - Зависимость в пакет: `pnpm --filter @tvmaze/<web|api> add <pkg>`. Тестового раннера нет.
@@ -31,7 +31,7 @@ pnpm deps:graph     # граф импортов web/app в deps-graph.mmd (Merma
 ## Инструменты
 
 - **Oxlint и Oxfmt** вместо ESLint и Prettier (`.oxlintrc.json`, `.oxfmtrc.json`). Порядок импортов задаёт форматтер. `max-lines: 120` на файл (кроме `ui-kit/`) действует и для конфигов.
-- **dependency-cruiser** проверяет архитектурные правила импортов: `.dependency-cruiser.cjs`, правила `libs` и маршрутов — в `.dependency-cruiser.libs.cjs` и `.dependency-cruiser.routes.cjs`. Новая архитектурная договорённость = новое правило там. Код разбирается парсером SWC: TS 7 не даёт dependency-cruiser нужного API.
+- **dependency-cruiser** проверяет архитектурные правила импортов: `.dependency-cruiser.cjs`, отдельные наборы правил для `libs`, маршрутов, Features и утилит лежат в `.dependency-cruiser.*.cjs`. Новая архитектурная договорённость = новое правило там. Код разбирается парсером SWC: TS 7 не даёт dependency-cruiser нужного API.
 - **TypeScript 7**, `verbatimModuleSyntax` — `import type` или inline `type`.
 - **api** собирается в CommonJS — на Vercel ESM-вывод падает:
   - относительные импорты заканчиваются на `.js`;

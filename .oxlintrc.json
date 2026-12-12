@@ -21,6 +21,25 @@
   },
   "overrides": [
     {
+      "files": ["apps/web/src/**/*.tsx"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "patterns": [
+              {
+                "regex": "(^|/)features/[^/]+(/index)?$",
+                "allowImportNamePattern": "^[A-Z]",
+                "allowTypeImports": true,
+                "caseSensitive": true,
+                "message": "Views import UI components from a feature. Call feature operations in a Presenter or Task."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
       "files": ["apps/web/src/ui-kit/**"],
       "rules": {
         "max-lines": "off"

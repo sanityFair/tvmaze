@@ -1,15 +1,14 @@
 import { createBrowserRouter, type RouterState } from 'react-router';
 
-import { useSessionStore } from '~/stores/session.store';
+import { subscribeToSessionStatus } from '~/modules/auth/features/session';
 
 import { appRoute } from './app.route';
 import { trackPageView } from './logic/tasks/track-page-view';
 
 export const router = createBrowserRouter([appRoute]);
 
-useSessionStore.subscribe((session, previous) => {
-  const isSessionChange = previous.status !== 'unknown' && session.status !== previous.status;
-  if (isSessionChange) router.revalidate();
+subscribeToSessionStatus((_status, previous) => {
+  if (previous !== 'unknown') router.revalidate();
 });
 
 let viewedPath: string | null = null;

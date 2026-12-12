@@ -4,72 +4,102 @@ subgraph 0["apps"]
 subgraph 1["web"]
 subgraph 2["src"]
 subgraph 3["app"]
-4["app.tsx"]
-subgraph 5["backdrop-side"]
+4["app-fallback.tsx"]
+subgraph 5["app-frame"]
 6[" "]
 end
-subgraph 7["components"]
-8[" "]
+7["app.route.ts"]
+8["app.router.ts"]
+9["app.tsx"]
+subgraph A["logic"]
+B[" "]
 end
-subgraph 9["logic"]
-A[" "]
 end
-subgraph B["login-page"]
-C[" "]
-end
-subgraph D["main-page"]
-E[" "]
-subgraph F["components"]
+subgraph C["modules"]
+subgraph D["analytics"]
+subgraph E["routes"]
+subgraph F["analytics-page"]
 G[" "]
 end
-subgraph H["favorite-page"]
-I[" "]
 end
-subgraph J["logic"]
+end
+subgraph H["auth"]
+subgraph I["features"]
+subgraph J["session"]
 K[" "]
 end
-subgraph L["main-header"]
-M[" "]
 end
-subgraph N["show-search-page"]
-O[" "]
-end
-subgraph P["stores"]
-Q[" "]
+subgraph L["routes"]
+subgraph M["login-page"]
+N[" "]
 end
 end
-subgraph R["stores"]
-S[" "]
+subgraph O["utils"]
+P["build-sign-in-path.ts"]
+end
+end
+subgraph Q["shows"]
+subgraph R["components"]
+subgraph S["feedback-message"]
+T[" "]
+end
+subgraph U["show-card"]
+V[" "]
+end
+end
+subgraph W["features"]
+subgraph X["favorites"]
+Y[" "]
+end
+end
+subgraph Z["routes"]
+subgraph 10["favorite-page"]
+11[" "]
+end
+subgraph 12["show-search-page"]
+13[" "]
+end
+subgraph 14["shows-layout"]
+15[" "]
+end
+end
+subgraph 16["utils"]
+17["to-filter-selection.ts"]
+end
 end
 end
 end
 end
 end
 4-->6
-4-->8
-4-->A
-4-->C
-4-->E
-8-->A
-8-->S
-A-->S
-C-->A
-E-->I
-E-->K
-E-->M
-E-->O
-E-->8
-E-->A
-G-->K
-G-->Q
-I-->G
-I-->K
-I-->Q
-K-->Q
-K-->S
-K-->A
-M-->K
-M-->Q
-M-->S
-M-->A
-O-->G
+7-->9
+7-->4
+7-->B
+7-->G
+7-->N
+7-->15
+8-->7
+8-->B
+8-->K
+9-->6
+9-->B
+B-->K
+N-->K
+V-->Y
+Y-->K
+11-->T
+11-->V
+11-->17
+11-->Y
+11-->15
+11-->K
+11-->P
+13-->17
+13-->15
+13-->T
+13-->V
+15-->11
+15-->13
+15-->K
+15-->Y
+15-->P

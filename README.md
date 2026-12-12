@@ -103,29 +103,26 @@ TVMaze responses are cached in memory for 5 minutes, keyed by request path and n
 
 ## Project Structure
 
-The web app follows Simple Architecture (View / Presenter / Tasks / stores), and its folders mirror the UI tree. The [web architecture guide](apps/web/guides/architecture.md) defines layer responsibilities and import boundaries. For module locations and coding conventions, see the [frontend instructions](apps/web/guides/frontend.md) and [repository instructions](AGENTS.md).
+The web app follows Simple Architecture (View / Presenter / Tasks / stores), with domain modules for shows, auth and analytics. Within each screen, folders mirror the UI tree. The [web architecture guide](apps/web/guides/architecture.md) defines layer responsibilities and import boundaries. For module locations and coding conventions, see the [frontend instructions](apps/web/guides/frontend.md) and [repository instructions](AGENTS.md).
 
 ```text
 apps/
 ├── web/                      # React frontend (Vite)
 │   └── src/
-│       ├── app/                  # The UI tree only
-│       │   ├── app.tsx               # Frame and top-level routes: /login, /*
-│       │   ├── logic/                # Session restore and expiry tasks
-│       │   ├── login-page/           # Log-in task
-│       │   └── main-page/            # Header + nested routes
-│       │       ├── main-header/          # Sign in / user menu (log-out task), favorites toggle
-│       │       ├── components/           # show-card (toggle-favorite task), feedback-message
-│       │       ├── logic/                # Favorites loading and route
-│       │       ├── stores/               # Zustand: favorites
-│       │       ├── show-search-page/     # /  — search state in the URL
-│       │       └── favorite-page/        # /favorites — VHS shelf
-│       ├── stores/               # Zustand: session
-│       ├── components/           # session-gate (route access by session)
-│       ├── hooks/                # Hooks shared by independent subtrees
-│       ├── api/                  # HTTP client for the backend
-│       ├── lib/                  # Route paths and technical utilities
-│       └── ui-kit/               # shadcn/ui primitives
+│       ├── app/                   # Root UI, route composition, global styles
+│       ├── modules/
+│       │   ├── shows/
+│       │   │   ├── routes/        # Shows layout, search and favorites screens
+│       │   │   ├── components/    # Shared show card and feedback message
+│       │   │   ├── features/      # Favorites state and operations
+│       │   │   └── utils/         # Shared filter selection
+│       │   ├── auth/
+│       │   │   ├── routes/        # Sign-in screen
+│       │   │   ├── features/      # Session state, queries and subscription
+│       │   │   └── utils/         # Sign-in return URL builder
+│       │   └── analytics/routes/  # Analytics dashboard
+│       ├── libs/                  # API, analytics collection, flags, viewport, plural
+│       └── ui-kit/                # shadcn/ui primitives
 └── api/                      # NestJS backend
     └── src/
         ├── tvmaze/               # TVMaze client + 5-minute response cache

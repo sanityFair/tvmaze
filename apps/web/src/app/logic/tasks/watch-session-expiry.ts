@@ -1,11 +1,10 @@
 import { track } from '~/libs/analytics';
 import { setUnauthorizedHandler } from '~/libs/api';
-import { useSessionStore } from '~/stores/session.store';
+import { endSession, getSessionStatus } from '~/modules/auth/features/session';
 
 export const watchSessionExpiry = (): void => {
   setUnauthorizedHandler(() => {
-    const session = useSessionStore.getState();
-    if (session.status === 'authenticated') track({ name: 'auth.session-expired', props: {} });
-    session.signOut();
+    if (getSessionStatus() === 'authenticated') track({ name: 'auth.session-expired', props: {} });
+    endSession();
   });
 };

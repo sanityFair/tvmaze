@@ -1,9 +1,7 @@
 import type { MiddlewareFunction } from 'react-router';
 
-import { useSessionStore } from '~/stores/session.store';
-
-import { restoreSession } from '../tasks/restore-session';
+import { getSessionStatus, restoreSession } from '~/modules/auth/features/session';
 
 export const ensureSession: MiddlewareFunction = async () => {
-  if (useSessionStore.getState().status === 'unknown') await restoreSession();
+  if (getSessionStatus() === 'unknown') await restoreSession();
 };
