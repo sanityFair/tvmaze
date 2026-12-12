@@ -103,7 +103,7 @@ TVMaze responses are cached in memory for 5 minutes, keyed by request path and n
 
 ## Project Structure
 
-The web app follows Simple Architecture (View / Presenter / Tasks / stores), and its folders mirror the UI tree. The rules are in [`.claude/rules/architecture.md`](.claude/rules/architecture.md); [`CLAUDE.md`](CLAUDE.md) describes the modules in detail.
+The web app follows Simple Architecture (View / Presenter / Tasks / stores), and its folders mirror the UI tree. The [web architecture guide](apps/web/guides/architecture.md) defines layer responsibilities and import boundaries. For module locations and coding conventions, see the [frontend instructions](apps/web/guides/frontend.md) and [repository instructions](AGENTS.md).
 
 ```text
 apps/

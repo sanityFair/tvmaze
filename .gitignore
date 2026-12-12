@@ -24,11 +24,6 @@ pnpm-debug.log*
 .env.*
 !.env.example
 
-# Local Claude configuration
-CLAUDE.local.md
-.claude/settings.local.json
-.claude/worktrees/
-
 # IDE
 .vscode/*
 !.vscode/settings.json
