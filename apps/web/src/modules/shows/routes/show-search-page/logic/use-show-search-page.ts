@@ -1,6 +1,6 @@
 import { useOutletContext } from 'react-router';
 
-import type { ShowsLayoutOutlet } from '~/modules/shows/routes/shows-layout/shows-layout.outlet';
+import type { MainLayoutOutlet } from '~/routes/main-layout/main-layout.outlet';
 
 import { useSearchCriteria } from './use-search-criteria';
 import { useSearchResults } from './use-search-results';
@@ -9,7 +9,7 @@ import { describeSearchFailure } from './utils/describe-search-failure';
 import { getSearchStatus } from './utils/get-search-status';
 
 export const useShowSearchPage = () => {
-  const { onSignIn } = useOutletContext<ShowsLayoutOutlet>();
+  const { onSignIn } = useOutletContext<MainLayoutOutlet>();
   const search = useSearchCriteria();
   const { results, isLoading, failure } = useSearchResults(search.criteria);
 

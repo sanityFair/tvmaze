@@ -49,5 +49,6 @@ pnpm deps:graph     # граф импортов app и доменных моду
 - `auth/` — `POST /login`, `POST /logout`, `GET /me`. Сессия — подписанная HttpOnly-cookie `tvmaze_session` без хранилища, фронтенд токен не видит.
 - `shows/` — `GET /api/shows`: валидация, фильтр по жанру, пагинация.
 - `favorites/` — `GET/PUT/DELETE /api/favorites`, только с сессией.
+- `tickets/` — варианты покупки для Show, подтверждение и предстоящие билеты пользователя в памяти API. Флаг `ticketBooking` управляет новыми покупками.
 - `analytics/` — `POST /api/analytics/events` (пачка до 50 событий, пользователь — по cookie, повторный `id` отбрасывается), `GET /api/analytics/overview`, `GET /api/analytics/users/:id/events`. Кольцевой буфер на 5000 событий. Новое событие = тип в `TrackedEvent` (contracts) + запись в `logic/event-schema.ts`.
 - `feature-flags/` — `GET /api/feature-flags`, SSE `/stream`; меняются из браузера: `/api/feature-flags/:name/set?value=…`, `/:name/reset`. Новый флаг = тип в `FeatureFlags` (contracts) + запись в `logic/flag-registry.ts`.

@@ -8,6 +8,8 @@ const CLICK_TITLES: Record<ClickTarget, string> = {
   'pagination-previous': 'Went to the previous page',
   'search-clear': 'Cleared the search',
   'card-open-tvmaze': 'Opened a show on TVMaze',
+  'buy-ticket': 'Opened the box office',
+  'header-upcoming': 'Opened upcoming shows',
   'card-favorite': 'Tapped the heart',
   'shelf-tape': 'Picked a tape on the shelf',
   'shelf-scroll': 'Scrolled the shelf',
@@ -16,7 +18,7 @@ const CLICK_TITLES: Record<ClickTarget, string> = {
   'header-analytics': 'Opened analytics',
   'log-out': 'Tapped log out',
   'continue-as-guest': 'Continued as a guest',
-  'favorites-back': 'Went back to search',
+  'favorites-back': 'Left favorites',
   'favorites-retry': 'Retried loading favorites',
 };
 

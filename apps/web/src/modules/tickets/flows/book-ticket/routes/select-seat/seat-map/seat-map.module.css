@@ -1,0 +1,109 @@
+.room {
+  padding: 1.2rem clamp(0.5rem, 3vw, 2rem);
+  border: 1px solid #444941;
+  border-radius: 1rem;
+  background: radial-gradient(ellipse at 50% 0, #34362b 0%, #181e1d 48%, #121617 100%);
+}
+.screen {
+  display: block;
+  width: 90%;
+  max-width: 27rem;
+  margin: 0 auto 0.75rem;
+  color: #e6c996;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0.25rem, 0.5fr) repeat(3, minmax(0, 1fr));
+  max-width: 29rem;
+  margin: 0.25rem auto;
+  align-items: center;
+}
+.seat {
+  width: 100%;
+  max-width: 3.8rem;
+  min-height: 2.75rem;
+  justify-self: center;
+  padding: 0.15rem;
+  border-radius: 0.5rem;
+  color: #a1b4a7;
+}
+.seat:nth-child(4) {
+  grid-column: 5;
+}
+.seat svg {
+  width: 100%;
+  max-height: 2.8rem;
+}
+.cushion {
+  fill: #2a3732;
+  stroke: currentColor;
+  stroke-width: 1.3;
+}
+.frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.seat text {
+  fill: #e1eae0;
+  font:
+    600 10px 'JetBrains Mono Variable',
+    monospace;
+}
+.seat:hover:enabled,
+.seat:focus-visible {
+  color: #ffe2a9;
+  outline: 1px solid currentColor;
+}
+.seat[aria-pressed='true'] {
+  color: #ecc182;
+}
+.seat[aria-pressed='true'] .cushion {
+  fill: #ecc182;
+}
+.seat[aria-pressed='true'] text {
+  fill: #26261c;
+}
+.seat:disabled {
+  color: #767671;
+}
+.seat:disabled .cushion {
+  fill: #222524;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  border-top: 1px solid #ffffff19;
+  margin-top: 1.1rem;
+  padding-top: 0.9rem;
+  color: #d7dbd4;
+  font-size: 0.7rem;
+}
+.legend li {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+.legend i {
+  display: inline-grid;
+  place-items: center;
+  width: 0.85rem;
+  height: 0.7rem;
+  border-radius: 3px;
+  border: 1px solid #a1b4a7;
+  background: #2a3732;
+  line-height: 1;
+  font-style: normal;
+}
+.legend li:nth-child(2) i {
+  border-color: #ecc182;
+  background: #ecc182;
+}
+.legend li:nth-child(3) i {
+  color: #ccc;
+  background: #222524;
+  border-color: #767671;
+}

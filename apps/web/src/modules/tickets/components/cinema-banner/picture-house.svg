@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 248" fill="none">
+  <defs>
+    <radialGradient id="room"><stop stop-color="#664936"/><stop offset=".54" stop-color="#282c2a"/><stop offset="1" stop-color="#101719"/></radialGradient>
+    <linearGradient id="sky" x2=".22" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#18383e"/><stop offset=".56" stop-color="#68817b"/><stop offset="1" stop-color="#dda26d"/></linearGradient>
+    <linearGradient id="light" x2="0" y2="1"><stop stop-color="#f8cc87"/><stop offset="1" stop-color="#c98259"/></linearGradient>
+    <linearGradient id="velvet" x2=".3" y2="1"><stop stop-color="#745244"/><stop offset=".22" stop-color="#4c3630"/><stop offset="1" stop-color="#1c2324"/></linearGradient>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4" stroke="#111b1a" opacity=".19"/></pattern>
+    <clipPath id="screen"><path d="M180 52Q300 33 420 52v93q-120-13-240 0Z"/></clipPath>
+    <g id="chair"><path d="M0 28V12Q0 1 11 0q11-2 23 0 9 1 9 11v17" fill="url(#velvet)" stroke="#a57e5d" stroke-opacity=".55"/><path d="M4 15q0-9 8-10 11-2 20 0 7 1 7 9" stroke="#ce9d75" opacity=".24"/></g>
+  </defs>
+  <path fill="url(#room)" d="M0 0h600v248H0z"/>
+  <g stroke="#a98660" stroke-width=".9" opacity=".38"><path d="M34 8L156 57v91L34 217 M566 8L444 57v91L566 217" />
+<path d="M44 14L160 60v91L44 213 M556 14L440 60v91L556 213" />
+<path d="M54 20L164 63v91L54 209 M546 20L436 63v91L546 209" />
+<path d="M64 26L168 66v91L64 205 M536 26L432 66v91L536 205" />
+<path d="M74 32L172 69v91L74 201 M526 32L428 69v91L526 201" /></g>
+  <path d="M8 0h584L423 49q-121-17-246 2Z" fill="#222a2a"/>
+  <g stroke="#626254" opacity=".53"><path d="m40 0 138 49M135 0l78 44M235 0l22 40M365 0l-22 40M465 0l-78 44M560 0 422 49"/></g>
+  <path d="M173 48q127-23 254 0v105q-127-15-254 0Z" fill="#0d191c" stroke="#b39872" stroke-width="2"/>
+  <g clip-path="url(#screen)">
+    <path d="M177 36h248v115H177z" fill="url(#sky)"/>
+    <circle cx="340" cy="88" r="26" fill="url(#light)"/>
+    <path d="m163 129 41-40 12 7 24-28 40 40 18-13 30 29 27-22 42 13 28-18v64H163Z" fill="#526762"/>
+    <path d="m162 124 25-15 27 9 24-26 27 23 17-12 30 23 41-17 23 9 38-24 20 6v59H162Z" fill="#304b4a"/>
+    <path d="m162 138 42-17 31 9 41-12 28 8 23-6 30 10 29-12 39-8v43H162Z" fill="#193538"/>
+    <path d="M281 120c24 3 0 5-4 7s38 3 38 8-29 9-18 15h22c-19-8 15-11 8-18s-49-4-39-8c7-2 6-3-7-4Z" fill="#c49166"/>
+    <path d="M176 35h252v122H176z" fill="url(#scan)"/>
+  </g>
+  <g stroke="#deb679" stroke-width="2" opacity=".75"><path d="m61 93 12 4m17 4 10 3m27 10 7 2m405-23-12 4m-17 4-10 3m-27 10-7 2"/></g>
+  <path d="M0 212 174 148q126-14 252 0l174 64v36H0Z" fill="#222727"/>
+  <path d="M121 175q178-35 358 0" stroke="#c4a171" opacity=".5"/>
+  <use href="#chair" transform="translate(22 180) scale(0.8)"/><use href="#chair" transform="translate(72 180) scale(0.8)"/><use href="#chair" transform="translate(122 180) scale(0.8)"/><use href="#chair" transform="translate(172 180) scale(0.8)"/><use href="#chair" transform="translate(222 180) scale(0.8)"/><use href="#chair" transform="translate(272 180) scale(0.8)"/><use href="#chair" transform="translate(322 180) scale(0.8)"/><use href="#chair" transform="translate(372 180) scale(0.8)"/><use href="#chair" transform="translate(422 180) scale(0.8)"/><use href="#chair" transform="translate(472 180) scale(0.8)"/><use href="#chair" transform="translate(522 180) scale(0.8)"/><use href="#chair" transform="translate(572 180) scale(0.8)"/>
+<use href="#chair" transform="translate(42 202) scale(0.89)"/><use href="#chair" transform="translate(92 202) scale(0.89)"/><use href="#chair" transform="translate(142 202) scale(0.89)"/><use href="#chair" transform="translate(192 202) scale(0.89)"/><use href="#chair" transform="translate(242 202) scale(0.89)"/><use href="#chair" transform="translate(292 202) scale(0.89)"/><use href="#chair" transform="translate(342 202) scale(0.89)"/><use href="#chair" transform="translate(392 202) scale(0.89)"/><use href="#chair" transform="translate(442 202) scale(0.89)"/><use href="#chair" transform="translate(492 202) scale(0.89)"/><use href="#chair" transform="translate(542 202) scale(0.89)"/><use href="#chair" transform="translate(592 202) scale(0.89)"/>
+<use href="#chair" transform="translate(22 224) scale(0.98)"/><use href="#chair" transform="translate(72 224) scale(0.98)"/><use href="#chair" transform="translate(122 224) scale(0.98)"/><use href="#chair" transform="translate(172 224) scale(0.98)"/><use href="#chair" transform="translate(222 224) scale(0.98)"/><use href="#chair" transform="translate(272 224) scale(0.98)"/><use href="#chair" transform="translate(322 224) scale(0.98)"/><use href="#chair" transform="translate(372 224) scale(0.98)"/><use href="#chair" transform="translate(422 224) scale(0.98)"/><use href="#chair" transform="translate(472 224) scale(0.98)"/><use href="#chair" transform="translate(522 224) scale(0.98)"/><use href="#chair" transform="translate(572 224) scale(0.98)"/>
+  <path fill="url(#scan)" opacity=".38" d="M0 0h600v248H0z"/>
+</svg>

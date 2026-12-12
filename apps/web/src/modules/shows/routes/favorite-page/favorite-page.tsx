@@ -29,7 +29,7 @@ export const FavoritePage = () => {
           className="-ml-2 w-fit gap-2"
         >
           <ArrowLeftIcon aria-hidden />
-          Back to search
+          Back
         </Button>
         <div className="flex items-baseline justify-between gap-4">
           <div className="flex items-center gap-3">

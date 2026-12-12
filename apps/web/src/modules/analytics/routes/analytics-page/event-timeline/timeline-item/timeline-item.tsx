@@ -8,6 +8,7 @@ import {
   SignInIcon,
   SquaresFourIcon,
   WarningCircleIcon,
+  TicketIcon,
 } from '@phosphor-icons/react';
 
 import type { AnalyticsPageModel } from '../../analytics-page-model';
@@ -23,6 +24,7 @@ const CATEGORY_ICONS: Record<TimelineItemProps['item']['category'], Icon> = {
   pagination: ArrowRightIcon,
   show: FilmStripIcon,
   favorite: HeartIcon,
+  ticket: TicketIcon,
   auth: SignInIcon,
   error: WarningCircleIcon,
 };

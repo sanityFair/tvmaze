@@ -14,7 +14,7 @@
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
     "lint:deps": "depcruise apps/web/src apps/api/src packages/contracts/src --config .dependency-cruiser.cjs",
-    "deps:graph": "depcruise apps/web/src --config .dependency-cruiser.cjs --include-only \"^apps/web/src/(app|modules)/\" --collapse \"^apps/web/src/modules/[^/]+/(routes|features|components)/[^/]+/|^apps/web/src/app/(logic|app-frame)/\" -T mermaid --output-to deps-graph.mmd",
+    "deps:graph": "depcruise apps/web/src --config .dependency-cruiser.cjs --include-only \"^apps/web/src/(app|modules|routes)/\" --collapse \"^apps/web/src/routes/[^/]+/|^apps/web/src/modules/[^/]+/(routes|features|components)/[^/]+/|^apps/web/src/app/(logic|app-frame)/\" -T mermaid --output-to deps-graph.mmd",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "check": "pnpm typecheck && pnpm lint && pnpm lint:deps && pnpm format:check",

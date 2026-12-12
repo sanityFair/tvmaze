@@ -9,6 +9,7 @@ const CATEGORY_LABELS: Record<EventCategory, string> = {
   pagination: 'Pagination',
   show: 'Shows',
   favorite: 'Favorites',
+  ticket: 'Tickets',
   auth: 'Account',
   error: 'Errors',
 };

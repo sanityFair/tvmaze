@@ -7,7 +7,8 @@ module.exports = ({ WEB, rule }) => [
       pathNot: [
         `${WEB}/$1/[^/]+\\.tsx$`,
         `${WEB}/(?:routes|.+/routes)/[^/]+/[^/]+\\.route\\.ts$`,
-        `${WEB}/$1/logic/middleware/`,
+        `${WEB}/$1/logic/(middleware|actions|loaders)/`,
+        `${WEB}/modules/[^/]+/middleware/`,
         '(^|/)node_modules/react-router/',
       ],
     },

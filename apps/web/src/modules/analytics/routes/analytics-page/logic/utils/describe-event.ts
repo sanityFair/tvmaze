@@ -31,6 +31,8 @@ export const describeEvent = (event: AnalyticsEvent): EventDescription => {
       return { title: 'Session expired', detail: 'Signed out by the server' };
     case 'auth.sign-in-failed':
       return { title: 'Sign-in failed', detail: event.props.reason };
+    case 'ticket.purchased':
+      return { title: 'Purchased a ticket', detail: event.props.showName };
     case 'favorite.added':
       return { title: 'Added to favorites', detail: event.props.showName };
     case 'favorite.removed':

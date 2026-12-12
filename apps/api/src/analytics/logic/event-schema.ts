@@ -11,6 +11,8 @@ type EventSchema = {
 const PAGE_NAMES: Record<PageName, true> = { search: true, favorites: true, login: true };
 
 const CLICK_TARGETS: Record<ClickTarget, true> = {
+  'buy-ticket': true,
+  'header-upcoming': true,
   'genre-chip': true,
   'decade-chip': true,
   'pagination-page': true,
@@ -41,6 +43,7 @@ export const EVENT_SCHEMA: EventSchema = {
   'auth.session-restored': {},
   'auth.session-expired': {},
   'auth.sign-in-failed': { reason: ['invalid-email', 'failed'] },
+  'ticket.purchased': { showName: 'string' },
   'favorite.added': FAVORITE_PROPS,
   'favorite.removed': FAVORITE_PROPS,
   'favorite.reverted': FAVORITE_PROPS,

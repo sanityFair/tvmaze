@@ -10,6 +10,8 @@ export type ClickTarget =
   | 'pagination-previous'
   | 'search-clear'
   | 'card-open-tvmaze'
+  | 'buy-ticket'
+  | 'header-upcoming'
   | 'card-favorite'
   | 'shelf-tape'
   | 'shelf-scroll'
@@ -36,6 +38,7 @@ export type TrackedEvent =
   | { name: 'auth.session-restored'; props: NoProps }
   | { name: 'auth.session-expired'; props: NoProps }
   | { name: 'auth.sign-in-failed'; props: { reason: 'invalid-email' | 'failed' } }
+  | { name: 'ticket.purchased'; props: { showName: string } }
   | { name: 'favorite.added'; props: FavoriteProps }
   | { name: 'favorite.removed'; props: FavoriteProps }
   | { name: 'favorite.reverted'; props: FavoriteProps }

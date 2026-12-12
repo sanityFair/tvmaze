@@ -3,6 +3,7 @@ import type { ClickTarget } from '@tvmaze/contracts';
 
 import { Toggle } from '~/ui-kit/toggle';
 
+import { BuyTicketButton } from '../buy-ticket-button/buy-ticket-button';
 import type { ShowCardModel } from '../show-card-model';
 
 type TapeCardProps = {
@@ -86,6 +87,7 @@ export const TapeCard = ({ card }: TapeCardProps) => (
         className="h-2 flex-1 rounded-full bg-[#2a1f18] shadow-[inset_0_1px_2px_rgb(0_0_0/0.8)]"
       />
       <Reel />
+      {card.onBuyTicket && <BuyTicketButton onClick={card.onBuyTicket} />}
       <Toggle
         size="sm"
         aria-label={card.favoriteLabel}

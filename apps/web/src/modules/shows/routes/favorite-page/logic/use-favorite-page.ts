@@ -3,7 +3,7 @@ import { useOutletContext } from 'react-router';
 
 import { formatCount } from '~/libs/plural';
 import { useFavoriteShows, useFavoritesStatus } from '~/modules/shows/features/favorites';
-import type { ShowsLayoutOutlet } from '~/modules/shows/routes/shows-layout/shows-layout.outlet';
+import type { MainLayoutOutlet } from '~/routes/main-layout/main-layout.outlet';
 
 import { useRetainedShows } from './use-retained-shows';
 import { collectDecades } from './utils/collect-decades';
@@ -13,7 +13,7 @@ import { findSelectedShow } from './utils/find-selected-show';
 import { getFavoritePageStatus } from './utils/get-favorite-page-status';
 
 export const useFavoritePage = () => {
-  const { onBack, onRetry, onSignIn } = useOutletContext<ShowsLayoutOutlet>();
+  const { onBack, onRetry, onSignIn } = useOutletContext<MainLayoutOutlet>();
   const favoriteShows = useFavoriteShows();
   const loadStatus = useFavoritesStatus();
   const shows = useRetainedShows(favoriteShows);

@@ -1,8 +1,7 @@
 import type { RouteObject } from 'react-router';
 
-import { analyticsPageRoute } from '~/modules/analytics/routes/analytics-page/analytics-page.route';
 import { loginPageRoute } from '~/modules/auth/routes/login-page/login-page.route';
-import { showsLayoutRoute } from '~/modules/shows/routes/shows-layout/shows-layout.route';
+import { mainLayoutRoute } from '~/routes/main-layout/main-layout.route';
 
 import { App } from './app';
 import { AppFallback } from './app-fallback';
@@ -13,5 +12,5 @@ export const appRoute: RouteObject = {
   Component: App,
   HydrateFallback: AppFallback,
   middleware: [ensureFeatureFlags, ensureSession],
-  children: [loginPageRoute, analyticsPageRoute, showsLayoutRoute],
+  children: [loginPageRoute, mainLayoutRoute],
 };

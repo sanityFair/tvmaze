@@ -1,4 +1,5 @@
 export type FeatureFlags = {
+  ticketBooking: 'off' | 'on';
   showCardDesign: 'classic' | 'tape';
 };
 

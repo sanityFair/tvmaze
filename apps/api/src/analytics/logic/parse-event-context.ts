@@ -44,7 +44,10 @@ export const parseEventContext = (raw: Record<string, unknown>): EventContext =>
     sessionId: readId(raw, 'sessionId'),
     path: readPath(raw.path),
     occurredAt: readDate(raw.occurredAt),
-    flags: { showCardDesign: parseFlagValue('showCardDesign', flags.showCardDesign) },
+    flags: {
+      ticketBooking: parseFlagValue('ticketBooking', flags.ticketBooking ?? 'off'),
+      showCardDesign: parseFlagValue('showCardDesign', flags.showCardDesign),
+    },
     viewport: readViewport(raw.viewport),
   };
 };

@@ -1,0 +1,50 @@
+.banner {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 12rem;
+  overflow: hidden;
+  border: 1px solid #756442;
+  border-radius: 1rem;
+  background: #152123;
+}
+.art {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: 76%;
+  object-fit: cover;
+  object-position: center;
+}
+.banner::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, #101a1d 8%, #101a1df5 28%, #101a1d55 64%, transparent 90%),
+    linear-gradient(0deg, #0b1216b3, transparent 50%);
+}
+.caption {
+  padding: 1.6rem;
+  max-width: 68%;
+}
+@media (max-width: 500px) {
+  .banner {
+    min-height: 11rem;
+  }
+  .art {
+    width: 100%;
+    object-position: 64% center;
+  }
+  .caption {
+    max-width: 92%;
+    padding: 1.15rem;
+  }
+  .banner::after {
+    background: linear-gradient(0deg, #101a1d 0%, #101a1dd9 25%, #101a1d28 78%);
+  }
+}

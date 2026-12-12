@@ -1,6 +1,6 @@
 import type { RouteObject } from 'react-router';
 
-import { requireUser } from './logic/middleware/require-user';
+import { requireUser } from '~/modules/auth/middleware/require-user';
 
 export const favoritePageRoute: RouteObject = {
   path: 'favorites',

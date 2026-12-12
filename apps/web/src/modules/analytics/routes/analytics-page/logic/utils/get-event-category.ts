@@ -7,6 +7,7 @@ export const EVENT_CATEGORIES = [
   'pagination',
   'show',
   'favorite',
+  'ticket',
   'auth',
   'error',
 ] as const;
@@ -21,6 +22,8 @@ const CATEGORY_BY_TARGET: Record<ClickTarget, EventCategory> = {
   'pagination-previous': 'pagination',
   'search-clear': 'search',
   'card-open-tvmaze': 'show',
+  'buy-ticket': 'ticket',
+  'header-upcoming': 'navigation',
   'card-favorite': 'favorite',
   'shelf-tape': 'show',
   'shelf-scroll': 'show',
@@ -40,5 +43,6 @@ export const getEventCategory = (event: AnalyticsEvent): EventCategory => {
 
   if (event.name.startsWith('search.')) return 'search';
   if (event.name.startsWith('auth.')) return 'auth';
+  if (event.name === 'ticket.purchased') return 'ticket';
   return 'favorite';
 };

@@ -5,6 +5,7 @@ import { FeatureFlagsService } from './feature-flags.service.js';
 
 @Module({
   controllers: [FeatureFlagsController],
+  exports: [FeatureFlagsService],
   providers: [FeatureFlagsService],
 })
 export class FeatureFlagsModule {}

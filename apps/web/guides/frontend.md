@@ -23,9 +23,11 @@
 
 - `main.tsx` — `RouterProvider` с роутером из `app/app.router.ts`.
 - `app/` — корневой UI, общие стили и сборка маршрутов. Middleware корневого маршрута загружает флаги и восстанавливает сессию. Во время загрузки виден `AppFallback`.
-- `modules/shows/routes/` — поиск (`/`) и избранное (`/favorites`, только с сессией). `shows-layout/` объединяет их шапкой и передаёт обработчики через `<Outlet context>`. У каждого маршрута есть свой `*.route.ts`.
+- `routes/main-layout/` — общая шапка для поиска, избранного, аналитики, покупки и списка билетов. Поиск и избранное получают обработчики через `<Outlet context>`.
+- `modules/shows/routes/` — поиск (`/`) и избранное (`/favorites`, только с сессией). У каждого маршрута есть свой `*.route.ts`.
 - `modules/shows/components/` — общие для экранов карточка сериала и сообщения о состоянии. `modules/shows/features/favorites/` предоставляет операции и селекторы избранного.
 - `modules/auth/routes/login-page/` — вход для гостей. Через `modules/auth/features/session/` приложение читает и меняет сессию. Роутер подписывается на смену её статуса для повторной проверки доступа.
+- `modules/tickets/flows/book-ticket/` — выбор зала, сеанса и места и подтверждение покупки. Выбор хранится в URL. Персональный список билетов находится в `modules/tickets/routes/upcoming/`.
 - `modules/analytics/routes/analytics-page/` — дашборд событий (`/analytics`), таймлайн по сессиям и фильтр в URL (`?user=&category=`).
 - `libs/` — модули интеграции: `api` (бэкенд), `analytics` (очередь событий, autocapture по `data-track`), `feature-flags` (снимок и SSE), `viewport`, `plural`.
 - `ui-kit/` — shadcn/ui: это алиас `ui` в `components.json`, `pnpm dlx shadcn add <component>` запускается из `apps/web`. Алиасы `utils`, `lib`, `hooks` тоже указывают сюда — `src/lib/` и `src/hooks/` не создаются.

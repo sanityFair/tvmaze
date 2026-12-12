@@ -4,6 +4,7 @@ import type { ClickTarget } from '@tvmaze/contracts';
 import { Badge } from '~/ui-kit/badge';
 import { Toggle } from '~/ui-kit/toggle';
 
+import { BuyTicketButton } from '../buy-ticket-button/buy-ticket-button';
 import type { ShowCardModel } from '../show-card-model';
 
 type ClassicCardProps = {
@@ -85,6 +86,7 @@ export const ClassicCard = ({ card }: ClassicCardProps) => (
       >
         {card.summary}
       </p>
+      {card.onBuyTicket && <BuyTicketButton onClick={card.onBuyTicket} />}
     </div>
   </article>
 );
